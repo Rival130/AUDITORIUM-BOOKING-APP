@@ -1,0 +1,269 @@
+/* Global Selector */
+*{
+    margin: 0;
+    box-sizing: border-box;
+    transition: all 150ms ease-in-out;
+}
+
+
+/* Element Selectors */
+body{
+    font-family: "Poppins";
+    font-size: 90%;
+}
+a{
+    text-decoration: none;
+    color: initial;
+}
+ul{
+    padding: 0;
+}
+header{
+    display: flex;
+    flex-direction: column;
+}
+main{
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+section{
+    min-height: 10rem;
+    width: 100%;
+}
+section:not(.header){
+    padding: 2em;
+}
+footer{
+    text-align: center;
+    min-height: fit-content;
+    padding: 10px 0;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+}
+
+
+/* Class Selectors */
+    /* Div with the class of Contacts */
+    .contacts{
+        width: 100%;
+        min-height: fit-content;
+        border-bottom: 1px solid #333;
+    }
+
+    /* Div with the class of Navbar */
+    .navbar{
+        display: flex;
+        height: fit-content;
+        justify-content: space-between;
+        border-bottom: 1px solid #333;
+        position: sticky;
+    }
+
+        /* Logo */
+        .logo{
+            padding: 4px 10px;
+            display: flex;
+            align-items: center;
+            width: 50%;
+        }
+        .logo h2{
+            font-size: 16px;
+        }
+        .logo img{
+            max-height: 75px;
+            margin: 0 10px;
+        }
+
+        /* Toggle-Button */
+        .toggle-button{
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+            padding: 20px 0;
+            cursor: pointer;
+        }
+        .toggle-button img{
+            height: 20px;
+        }
+
+        /* Links */
+        .links{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: absolute;
+            z-index: 1;
+            background-color: white;
+            /* padding: 0 15px 10px 20px; */
+            top: 84px;
+            opacity: 0;
+            visibility: hidden;
+        }
+        .links ul{
+            display: flex;
+            list-style: none;
+            flex-direction: column;
+            width: 100%;
+        }
+        .links li{
+            width: 100%;
+        }
+        .links a{
+            border-bottom: 1px solid #333;
+            display: inline-block;
+            width: 100%;
+            padding: 5px 0 5px 20px;
+        }
+        .links a:hover{
+            background-color: hsl(0, 0%, 89%);
+        }
+        .links.active{
+            opacity: 1;
+            visibility: visible;
+        }
+        .active img{
+            height: 10px;
+        }
+        .active > a{
+            font-weight: bold;
+        }
+
+            /* Dropdown */
+            .dropdown a{
+                padding-left: 35px;
+            }
+
+    /* Section with the class of Header */
+    .header{
+        min-height: 32rem;
+        background-image: url(img/motael3.png);
+        background-size: cover;
+        color: rgb(238, 238, 238);
+        display: flex;
+        justify-content:center;
+        align-items: center;
+        text-align: center;
+        flex-direction: column;
+        text-shadow: 0 0 .45em black;
+    }
+    .header h1{
+        font-family: 'papyrus';
+        font-size: 40px;
+        line-height: 1.2;
+    }
+
+    /* Section with the class of About */
+    .about{
+        text-align: center;
+    }
+
+        /* Photo Grid */
+        .foto-grid{
+            width: 60%;
+            margin: 2em auto;
+            display: grid;
+            column-gap: 2em;
+            row-gap: 2em;
+        }
+        .grid-item{
+            box-shadow: 0 0 1em hsla(0, 0%, 50%, .2);
+            min-height: 100px;
+            border-radius: .5em;
+            padding: 1.5em .75em;
+        }
+        .grid-item img{
+            height: 75px;
+            width: auto;
+            border: 1px solid #333;
+        }
+
+     
+@media screen and (min-width:50rem){    
+    body{
+        font-size: 100%;
+    }
+    
+    .logo{
+        width: 35%;
+    }
+
+    .toggle-button{
+        display: none;
+    }
+
+    .links{
+        position: relative;
+        justify-content: flex-end;
+        width: 65%;
+        margin: 0 15px 0 0;
+        padding: 0;
+        display: flex;
+        opacity: 1;
+        visibility: visible;
+        top: 0;
+    }
+    .links ul{
+        display: flex;
+        list-style: none;
+        flex-direction: row;
+        width: initial;
+    }
+    .links li{
+        margin: 0 7.5px;
+        width: initial;
+        padding: 0;
+    }
+    .links a{
+        display: initial;
+        border: none;
+        padding: 0;
+    }
+    .links a:hover{
+        background-color: initial;
+    }
+
+    .active:hover ul.dropdown{
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+    ul.dropdown{
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        z-index: 997;
+        background-color: white;
+        opacity: 0;
+        visibility: hidden;
+        min-width: 150px;
+        box-shadow: 0 0 .5em hsla(0, 0%, 40%, .15);
+        transform: translateY(-10px);
+        padding: .2em 0;
+    }
+    .dropdown li{
+        width: 100%;
+        padding: .5em 0;
+    }
+    .dropdown a{
+        padding: 0;
+    }
+
+    main img{
+        height: 500px;
+        object-fit: cover;
+    }
+
+    .header{
+        padding: 0 18px;
+    }
+    .header h1{
+        font-size: 45px;
+    }  
+
+    .foto-grid{
+        grid-template-columns: repeat(2,1fr);
+    }
+}
