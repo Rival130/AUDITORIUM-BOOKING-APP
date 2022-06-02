@@ -1,3 +1,8 @@
+:root{
+    --color1:hsl(243, 58%, 28%);
+    --color2:hsl(0, 0%, 90%);
+}
+
 /* Global Selector */
 *{
     margin: 0;
@@ -17,6 +22,12 @@ a{
 }
 ul{
     padding: 0;
+    background: var(--color2);
+}
+li{
+    background: var(--color2);
+    padding: 0;
+    margin: 0;
 }
 header{
     display: flex;
@@ -35,6 +46,41 @@ section{
 section:not(.header){
     padding: 2em;
 }
+input{
+    border: none;
+    border-bottom: 1px solid #333;
+    background-image: none;
+    padding: .2em .5em;
+    font-family: inherit;
+}
+input:hover{
+    cursor: pointer;
+}
+form{
+    display: flex;
+    flex-direction: column;
+}
+input{
+    margin-bottom: 1em;
+}
+button{
+    margin: 1.5em 0;
+    border: none;
+    font-family: inherit;
+    padding: .5em 1em;
+    color: white;
+    background: black;
+    border-radius: .5em;
+    /* letter-spacing: .1em; */
+}
+button:hover{
+    background-color: var(--color1);
+    cursor: pointer;
+}
+table{
+    font-size: 90%;
+    width: 50%;
+}
 footer{
     text-align: center;
     min-height: fit-content;
@@ -43,13 +89,29 @@ footer{
     border-bottom: 1px solid #333;
 }
 
-
 /* Class Selectors */
     /* Div with the class of Contacts */
     .contacts{
         width: 100%;
         min-height: fit-content;
-        border-bottom: 1px solid #333;
+        /* border-bottom: 1px solid #333; */
+        background-color: #333;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 10px 15px;
+    }
+    .contacts a{
+        font-weight: bold;
+        color: white;
+    }
+    .contacts img{
+        height: 35px;
+        margin: 0 .5em;
+    }
+
+    .back{
+        padding: 1em 1.2em;
     }
 
     /* Div with the class of Navbar */
@@ -118,7 +180,7 @@ footer{
             padding: 5px 0 5px 20px;
         }
         .links a:hover{
-            background-color: hsl(0, 0%, 89%);
+            background-color: hsl(0, 0%, 79%);
         }
         .links.active{
             opacity: 1;
@@ -130,6 +192,10 @@ footer{
         .active > a{
             font-weight: bold;
         }
+        /* .active > a:hover,
+        .active > a:checked{
+            color: var(--color1);
+        } */
 
             /* Dropdown */
             .dropdown a{
@@ -149,6 +215,9 @@ footer{
         flex-direction: column;
         text-shadow: 0 0 .45em black;
     }
+    .header.medium{
+        min-height: 24rem;
+    }
     .header h1{
         font-family: 'papyrus';
         font-size: 40px;
@@ -162,7 +231,14 @@ footer{
 
         /* Photo Grid */
         .foto-grid{
-            width: 60%;
+            width: 100%;
+            margin: 2em auto;
+            display: grid;
+            column-gap: 2em;
+            row-gap: 2em;
+        }
+        .orariu-grid{
+            width: 100%;
             margin: 2em auto;
             display: grid;
             column-gap: 2em;
@@ -177,12 +253,95 @@ footer{
         .grid-item img{
             height: 75px;
             width: auto;
-            border: 1px solid #333;
+        }
+        .grid-item.orariu-item{
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .grid-title p{
+            font-size: 18px;
+            padding: .4em 0;
         }
 
-     
+        .print {
+            width: fit-content;
+            height: fit-content;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            border: 1px solid #333;
+            border-radius: .2rem;
+            box-shadow: 0 0 1em hsla(0, 0%, 20%, .2);
+            padding: 2em 2.2em;
+        }
+        .print input{
+            align-self: flex-end;
+            font-family: inherit;
+        }
+        .btn{
+            display: inline-block;
+            padding: .5em 1em;
+            color: white;
+            background: black;
+            border-radius: .5em;
+            border: none;
+        }
+        .btn:hover{
+            background: var(--color1);
+        }
+        .btn-print{
+            text-align: right;
+        }
+        .titulu,.publik{
+            margin: 0 0 1em 0;
+        }
+
+        nav,
+        footer,
+        .links,
+        .ative.dropdown{
+        background: var(--color2);
+        }
+
+    .form-login{
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        padding: 2em 1em;
+        box-shadow: 0 0 2em hsla(0,0%,5%,.75);
+        width: 30rem;
+        border-radius: .5em;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: fit-content;
+    }
+
+    .form-login h2{
+        margin-bottom: .2em;
+    }
+
+    .form-login button{
+        align-self: center;
+    }
+    .form-login img{
+    height: 10rem;
+    }
+    
+    form[action="login.php"]{
+        width: 90%;
+        min-height: 10rem;
+    }
+
 @media screen and (min-width:50rem){    
     body{
+        font-size: 100%;
+    }
+    table{
         font-size: 100%;
     }
     
@@ -212,7 +371,6 @@ footer{
         width: initial;
     }
     .links li{
-        margin: 0 7.5px;
         width: initial;
         padding: 0;
     }
@@ -224,7 +382,9 @@ footer{
     .links a:hover{
         background-color: initial;
     }
-
+    .main-links{
+        margin-left: 2em;
+    }
     .active:hover ul.dropdown{
         opacity: 1;
         visibility: visible;
@@ -235,20 +395,21 @@ footer{
         align-items: flex-start;
         position: absolute;
         z-index: 997;
-        background-color: white;
         opacity: 0;
         visibility: hidden;
         min-width: 150px;
-        box-shadow: 0 0 .5em hsla(0, 0%, 40%, .15);
+        box-shadow: 0 0 .5em hsl(0, 0%, 40%);
         transform: translateY(-10px);
         padding: .2em 0;
+        margin-left: 2em;
+        border-radius: 0 0 .2em .2em;
     }
     .dropdown li{
         width: 100%;
         padding: .5em 0;
     }
     .dropdown a{
-        padding: 0;
+        padding-left: .75em;
     }
 
     main img{
@@ -264,6 +425,22 @@ footer{
     }  
 
     .foto-grid{
-        grid-template-columns: repeat(2,1fr);
+        grid-template-columns: repeat(4,1fr);
+    }
+    .orariu-grid{
+        grid-template-columns: repeat(4,1fr);
+    }
+}
+
+@media print{
+    .print{
+        border: none;
+        box-shadow: none;
+    }
+    .show-true{
+        display: block;
+    }
+    .show-false{
+        display: none;
     }
 }

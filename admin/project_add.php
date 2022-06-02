@@ -9,7 +9,7 @@ include'header.php'; ?>
       </section>
           <ul class="breadcrumb">
             <li class="breadcrumb-item"><a href="master.php">Home</a></li>
-            <li class="breadcrumb-item active">Master <li class="breadcrumb-item active"> Tambah Kegiatan</li> </li>
+            <li class="breadcrumb-item active">Mr. Admin <li class="breadcrumb-item active"> Aumenta Aktividade</li> </li>
           </ul>
 
        <section class="statistics">
@@ -18,31 +18,31 @@ include'header.php'; ?>
             <div class="col-lg-12">
               
                 <div class="form-group row has-success">
-                      <label class="col-sm-2 form-control-label">HARI</label>
+                      <label class="col-sm-2 form-control-label">LORON</label>
                       <div class="col-sm-10">
                         <input type="text" name="txtkategori" class="form-control is-valid" placeholder="Kategori Berita">
                       </div>
                 </div>
                   <div class="form-group row has-success">
-                      <label class="col-sm-2 form-control-label">NAMA KEGIATAN</label>
+                      <label class="col-sm-2 form-control-label">NARAN AKTIVIDADE</label>
                       <div class="col-sm-10">
                         <input type="text" name="txtjudul" class="form-control is-valid" placeholder="JUDUL NEWS / ARTIKEL">
                       </div>
                 </div>
                   <div class="form-group row has-success">
-                      <label class="col-sm-2 form-control-label">DESKRIPSI KEGIATAN</label>
+                      <label class="col-sm-2 form-control-label">DESKRISAUN AKTIVIDADE</label>
                       <div class="col-sm-10">
                         <textarea class="ckeditor" id="ckedtor" name="txtkonten"></textarea>
                       </div>
                   </div>
                   <div class="form-group row has-success">
-                      <label class="col-sm-2 form-control-label"> TANGGAL KEGIATAN</label>
+                      <label class="col-sm-2 form-control-label"> DATA AKTIVIDADE</label>
                       <div class="col-sm-10">
                         <input type="date" name="txttanggal" class="form-control is-valid">
                       </div>
                   </div>
                   <div class="form-group row has-success">
-                      <label class="col-sm-2 form-control-label">Nama Yang Posting</label>
+                      <label class="col-sm-2 form-control-label">Naran Husi Editor</label>
                       <div class="col-sm-10">
                         <input type="text" name="txtuser" value="Admin" class="form-control is-valid" placeholder="Nama Posting ">
                       </div>
@@ -60,7 +60,7 @@ include'header.php'; ?>
                       </div>
                   </div> -->
 
-                <input type="submit" name="btnsimpan" class="btn btn-primary" value="SIMPAN KEGIATAN">
+                <input type="submit" name="btnsimpan" class="btn btn-primary" value="RAI AKTIVIDADE">
                 </div>
               </div>
           </div>

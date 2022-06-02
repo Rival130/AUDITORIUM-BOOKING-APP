@@ -323,7 +323,7 @@ to ask for permission.  For software which is copyrighted by the Free
 Software Foundation, write to the Free Software Foundation; we sometimes
 make exceptions for this.  Our decision will be guided by the two goals
 of preserving the free status of all derivatives of our free software and
-of promoting the sharing and reuse of software generally.
+of promoting the sLORONng and reuse of software generally.
 
 NO WARRANTY
 
@@ -785,7 +785,7 @@ write to the author to ask for permission.  For software which is
 copyrighted by the Free Software Foundation, write to the Free
 Software Foundation; we sometimes make exceptions for this.  Our
 decision will be guided by the two goals of preserving the free status
-of all derivatives of our free software and of promoting the sharing
+of all derivatives of our free software and of promoting the sLORONng
 and reuse of software generally.
 
 NO WARRANTY

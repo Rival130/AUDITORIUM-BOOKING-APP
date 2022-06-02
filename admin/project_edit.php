@@ -22,7 +22,7 @@ $data  = mysqli_fetch_array($sqlku);
             <div class="col-lg-12">
               
                 <div class="form-group row has-success">
-                      <label class="col-sm-2 form-control-label">HARI</label>
+                      <label class="col-sm-2 form-control-label">LORON</label>
                       <div class="col-sm-10">
                         <input type="text" name="txtkategori" value="<?php echo $data['kategori'] ?>" class="form-control is-valid" placeholder="Kategori Berita">
                       </div>
@@ -34,7 +34,7 @@ $data  = mysqli_fetch_array($sqlku);
                       </div>
                 </div>
                   <div class="form-group row has-success">
-                      <label class="col-sm-2 form-control-label">DESKRIPSI KEGIATAN</label>
+                      <label class="col-sm-2 form-control-label">DESKRISAUN AKTIVIDADE</label>
                       <div class="col-sm-10">
                        <textarea class="form-control" id="alamat" placeholder="Konten" name="txtkonten" required><?php echo $data['konten'];?></textarea>
                       </div>

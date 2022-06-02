@@ -53,7 +53,7 @@ error_reporting(0); ?>
 </head>
 
 <div class="card-body">
-	<h3> DAFTAR KEGIATAN </h3>
+	<h3> Lista Aktividade </h3>
 	<div class="table-responsive">
 
 		<table class="table">
@@ -61,11 +61,11 @@ error_reporting(0); ?>
 
 			<tr>
 				<th>NO</th>
-				<th>DESKRIP KEGIATAN</th>
-				<th>TANGGAL</th>
-				<th>HARI</th>
-				<th>NAMA PENGGUNA</th>
-				<th colspan="2">ACTION</th>
+				<th>DESKRISAUN AKTIVIDADE</th>
+				<th>DATA</th>
+				<th>LORON</th>
+				<th>NARAN UTILIZADOR</th>
+				<th colspan="2">ASAUN</th>
 			</tr>
 			<?php
 			// Include / load file koneksaun.php

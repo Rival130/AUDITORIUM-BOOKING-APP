@@ -69,7 +69,7 @@ error_reporting(0); ?>
 				<th colspan="2">ACTION</th>
 			</tr>
 			<?php
-			// Include / load file koneksaun.php
+			// Include / load file koneksi.php
 
 			// Cek apakah terdapat data page pada URL
 			$page = (isset($_GET['page'])) ? $_GET['page'] : 1;

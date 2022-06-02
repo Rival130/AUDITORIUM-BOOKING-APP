@@ -3,47 +3,46 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="stylesheet" href="../style.css">
     <title>LOGIN ADMIN</title>
-    <meta name="description" content="">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="all,follow">
-    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="vendor/font-awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" href="css/fontastic.css">
-    <link rel="stylesheet" href="css/grasp_mobile_progress_circle-1.0.0.min.css">
-    <link rel="stylesheet" href="vendor/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.css">
-    <link rel="stylesheet" href="css/style.default.css" id="theme-stylesheet">
-    <link rel="stylesheet" href="css/custom.css">
-    <link rel="shortcut icon" href="img/logo.jpg">
   </head>
+
   <body>
-    <div class="page login-page">
-      <div class="container">
-        <div class="form-outer text-center d-flex align-items-center">
-          <!-- <div class="col-lg-8"> -->
-          <div class="form-inner">
-            <div class="logo text-uppercase"><span></span><strong class="text-primary">AREA LOGIN ADMIN</strong></div>
+    <div class="form-login">
+      <img src="../img/logo.png" alt="">
+      <h2>AREA LOGIN</h2>
+        <form  action="login.php" method="POST">
+          <label for="login-username">Username</label>
+          <input id="login-username" type="text" name="txtusername" required data-msg="Please enter your username">
 
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" name="txtpassword" required data-msg="Please enter your password">
 
-
-            <form  action="login.php" method="POST">
-              <div class="form-group-material">
-                <input id="login-username" type="text" name="txtusername" required data-msg="Please enter your username" class="input-material">
-                <label for="login-username" class="label-material">Username</label>
-              </div>
-              <div class="form-group-material">
-                <input id="login-password" type="password" name="txtpassword" required data-msg="Please enter your password" class="input-material">
-                <label for="login-password" class="label-material">Password</label>
-              </div> 
-               <button type="submit" name="btnlogin" class="btn btn-primary">LOGIN</button>
-               <h5> <a href="../index.php">Back</a></h5>
-              </div>
-            </form>
-          <div class="copyrights text-center">
-          </div>
-        </div>
-      </div>
+          <button type="submit" name="btnlogin">Log In</button>
+          <!-- <h5><a href="../index.php" class="btn">Back</a></h5> -->
+        </form>
     </div>
+
+      <!-- <div class="form-login">
+        <table action="login.php" method="POST">
+          <tr><td><h2>LOGIN</h2></td></tr>
+
+          <tr>
+            <td><label for="login-username">Username</label></td>
+            <td><input id="login-username" type="text" name="txtusername" required data-msg="Please enter your username"></td>
+          </tr>
+
+          <tr>
+            <td><label for="login-password">Password</label></td>
+            <td> <input id="login-password" type="password" name="txtpassword" required data-msg="Please enter your password"></td>
+          </tr>
+
+          <tr><td><button type="submit" name="btnlogin">LOGIN</button></td></tr>
+
+          <tr><h5><a href="../index.php">Back</a></h5></tr>
+        </table>
+      </div> -->
+
     <script src="vendor/jquery/jquery.min.js"></script>
     <script src="vendor/popper.js/umd/popper.min.js"> </script>
     <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
@@ -52,7 +51,7 @@
     <script src="vendor/chart.js/Chart.min.js"></script>
     <script src="vendor/jquery-validation/jquery.validate.min.js"></script>
     <script src="vendor/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js"></script>
-    <!-- Main File-->
+
     <script src="js/front.js"></script>
   </body>
 </html>
