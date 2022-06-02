@@ -15,10 +15,10 @@
 
     <main>
         <section class="header">
-            <h1>Sistema Jestaun Paroquia St. Atonio de Padua</h1>
+            <h1>Sistema Jestaun Paroquia St. Atonio de Padua Motael</h1>
             <p>Ida ne'e maka Sistema simples ne'ebe kria nu'udar Projetu Base de Dados II</p>
         </section>
-        
+
         <!-- <section class="about">
             <h2>Kona-ba Ami</h2>
             <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quis in tempore amet quia reprehenderit vero,

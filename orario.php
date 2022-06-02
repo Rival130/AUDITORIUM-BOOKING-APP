@@ -11,7 +11,7 @@
 
     <main>
         <section class="header medium">
-            <h2>HORARIO IHA SEMANA IDA NIA LARAN Pedro mak ne'e</h2>
+            <h2>HORARIO IHA SEMANA IDA NIA LARAN Hamutuk ho Tito</h2>
         </section>
 
         <section class="about">
