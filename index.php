@@ -15,7 +15,7 @@
 
     <main>
         <section class="header">
-            <h1>Sistema Jestaun Paroquia St. Atonio de Padua Motael</h1>
+            <h1>Sistema Jestaun Paroquia St. Atonio de Padua</h1>
             <p>Ida ne'e maka Sistema simples ne'ebe kria nu'udar Projetu Base de Dados II</p>
         </section>
 
