@@ -1,10 +1,12 @@
 <?php
-    include '../koneksaun.php';
+include '../koneksaun.php';
 
-    $id = $_GET['kategori'];
+if (isset($_GET['id'])) {
+    $qry = mysqli_query($konek, "delete from tbl_file where kode='" . $_GET['id'] . "'");
 
-    mysqli_query($konek, "delete from tbl_file where kategori='$id'");
 
-    header("location: project_tampil.php");
-
-?>
+    $lokasi = $data['data_file'];
+    $hapus_gambar = "project/$lokasi";
+    unlink($hapus_gambar);
+    header('location: project_tampil.php');
+}
