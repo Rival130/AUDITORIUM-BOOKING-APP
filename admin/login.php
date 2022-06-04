@@ -21,9 +21,9 @@ if (isset($_POST["btnlogin"])) {
   <div class="over_lay_agile_pages_w3ls error">
     <div class="registration error">
       <br><br><br>
-      <h1 align="center">Oops! Login Salah </h1>
+      <h1 align="center">Oops! Login Lalos </h1>
       <br><br><br><br><br><br><br><br><br>
-      <h1 align="center"><a href="index.php">Coba Lagi</a>
+      <h1 align="center"><a href="index.php">Koko fali!</a>
         <h1>
     </div>
 

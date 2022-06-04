@@ -79,20 +79,20 @@ error_reporting(0); ?>
 			$limit_start = ($page - 1) * $limit;
 
 			// Buat query untuk menampilkan data siswa sesuai limit yang ditentukan
-			$sql = mysqli_query($konek, "SELECT * FROM tbl_file LIMIT " . $limit_start . "," . $limit);
+			$sql = mysqli_query($konek, "SELECT * FROM tbla_orario LIMIT " . $limit_start . "," . $limit);
 
 			$no = $limit_start + 1; // Untuk penomoran tabel
 			while ($data = mysqli_fetch_array($sql)) { // Ambil semua data dari hasil eksekusi $sql
 			?>
 				<tr>
 					<td> <?php echo $no; ?></td>
-					<td> <?php echo $data['judul']; ?></td>
-					<td> <?php echo $data['tgl_posting']; ?></td>
-					<td> <?php echo $data['kategori']; ?></td>
+					<td> <?php echo $data['titulu']; ?></td>
+					<td> <?php echo $data['data_publika']; ?></td>
+					<td> <?php echo $data['orario_loron']; ?></td>
 					<td> <?php echo $data['user']; ?></td>
 
-					<td> <a href="project_edit.php?id=<?php echo base64_encode($data['kode']); ?>">Edit</a></td>
-					<td> <a href="project_hapus.php?id=<?php echo $data['kode']; ?> ">Hapus</a></td>
+					<td> <a href="project_edit.php?id=<?php echo base64_encode($data['id_orario']); ?>">Edit</a></td>
+					<td> <a href="project_hapus.php?id=<?php echo $data['id_orario']; ?> ">Hapus</a></td>
 				</tr>
 			<?php
 				$no++; // Tambah 1 setiap kali looping
@@ -133,10 +133,10 @@ error_reporting(0); ?>
 
 	<?php
 	// Buat query untuk menghitung semua jumlah data
-	$sql2 = mysqli_query($konek, "SELECT COUNT(*) AS jumlah FROM tbl_file");
+	$sql2 = mysqli_query($konek, "SELECT COUNT(*) AS TOTAL FROM tbla_orario");
 	$get_jumlah = mysqli_fetch_array($sql2);
 
-	$jumlah_page = ceil($get_jumlah['jumlah'] / $limit); // Hitung jumlah halamannya
+	$jumlah_page = ceil($get_jumlah['TOTAL'] / $limit); // Hitung jumlah halamannya
 	$jumlah_number = 3; // Tentukan jumlah link number sebelum dan sesudah page yang aktif
 	$start_number = ($page > $jumlah_number) ? $page - $jumlah_number : 1; // Untuk awal link number
 	$end_number = ($page < ($jumlah_page - $jumlah_number)) ? $page + $jumlah_number : $jumlah_page; // Untuk akhir link number

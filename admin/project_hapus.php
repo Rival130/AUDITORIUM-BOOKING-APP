@@ -2,7 +2,7 @@
 include '../koneksaun.php';
 
 if (isset($_GET['id'])) {
-    $qry = mysqli_query($konek, "delete from tbl_file where kode='" . $_GET['id'] . "'");
+    $qry = mysqli_query($konek, "delete from tbla_orario where id_orario='" . $_GET['id'] . "'");
 
 
     $lokasi = $data['data_file'];

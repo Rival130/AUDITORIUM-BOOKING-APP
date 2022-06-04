@@ -40,12 +40,14 @@
       <div class="main-menu">
         <h5 class="sidenav-heading">Panela</h5>
         <ul id="side-main-menu" class="side-menu list-unstyled">
-          <li><a href="master.php"><!-- <i class="icon-home"></i> -->Inisiu</a>
+          <li><a href="master.php">
+              <!-- <i class="icon-home"></i> -->Inisiu
+            </a>
           </li>
           <li><a href="#exampledropdownDropdown" aria-expanded="false" data-toggle="collapse"> <i class="icon-interface-windows"></i>Mr. Admin</a>
             <ul id="exampledropdownDropdown" class="collapse list-unstyled ">
-              <!-- <li><a href="blog_add.php">Posting News </a></li>
-              <li><a href="blog_tampil.php">Daftar News</a></li> -->
+              <li><a href="blog_add.php">Aumenta Avizu </a></li>
+              <li><a href="blog_tampil.php">Lista Avizu</a></li>
               <li><a href="project_add.php">Aumenta Aktividade Missa</a></li>
               <li><a href="project_tampil.php">Lista Aktividade Missa</a></li>
 
@@ -115,14 +117,18 @@
                   <li>
                     <a rel="nofollow" href="#" class="dropdown-item d-flex">
                       <div class="msg-profile"> <img src="img/progremmer.png" alt="..." class="img-fluid rounded-circle"></div>
-                      <div class="msg-body"><h3 class="h5">Update Profile</h3><span></span><small>Troka Profile</small></div>
+                      <div class="msg-body">
+                        <h3 class="h5">Update Profile</h3><span></span><small>Troka Profile</small>
+                      </div>
                     </a>
                   </li>
 
                   <li>
                     <a rel="nofollow" href="#" class="dropdown-item d-flex">
                       <!-- <div class="msg-profile"> <img src="img/progremmer.png" alt="..." class="img-fluid rounded-circle"></div> -->
-                      <div class="msg-body"><h3 class="h5">Update Profil</h3><span></span><small>Troka Profile</small></div>
+                      <div class="msg-body">
+                        <h3 class="h5">Update Profil</h3><span></span><small>Troka Profile</small>
+                      </div>
                     </a>
                   </li>
 

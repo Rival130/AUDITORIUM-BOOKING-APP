@@ -1,5 +1,5 @@
 <?php include 'header.php';
-error_reporting(0); ?>
+?>
 
 <head>
 	<style>
@@ -61,15 +61,15 @@ error_reporting(0); ?>
 
 			<tr>
 				<th>NO</th>
-				<th>JUDUL</th>
-				<th>TANGGAL</th>
-				<th>KATEGORI</th>
+				<th>TITULU</th>
+				<th>DATA</th>
+				<th>LORON</th>
 				<th>USER</th>
 				<th>STATUS</th>
-				<th colspan="2">ACTION</th>
+				<th colspan="2">ASAUN</th>
 			</tr>
 			<?php
-			// Include / load file koneksi.php
+			// Include / load file koneksaun.php
 
 			// Cek apakah terdapat data page pada URL
 			$page = (isset($_GET['page'])) ? $_GET['page'] : 1;
@@ -80,20 +80,20 @@ error_reporting(0); ?>
 			$limit_start = ($page - 1) * $limit;
 
 			// Buat query untuk menampilkan data siswa sesuai limit yang ditentukan
-			$sql = mysqli_query($konek, "SELECT * FROM tbl_blog LIMIT " . $limit_start . "," . $limit);
+			$sql = mysqli_query($konek, "SELECT * FROM tbla_avizu LIMIT " . $limit_start . "," . $limit);
 
 			$no = $limit_start + 1; // Untuk penomoran tabel
 			while ($data = mysqli_fetch_array($sql)) { // Ambil semua data dari hasil eksekusi $sql
 			?>
 				<tr>
 					<td> <?php echo $no; ?></td>
-					<td> <?php echo $data['judul']; ?></td>
-					<td> <?php echo $data['tgl_posting']; ?></td>
-					<td> <?php echo $data['kategori']; ?></td>
+					<td> <?php echo $data['titulu_avizu']; ?></td>
+					<td> <?php echo $data['data_publika']; ?></td>
+					<td> <?php echo $data['loron']; ?></td>
 					<td> <?php echo $data['user']; ?></td>
 					<td> <?php echo $data['status']; ?></td>
-					<td> <a href="blog_edit.php?id=<?php echo base64_encode($data['kode']); ?>">EDIT</a></td>
-					<td> <a href="blog_hapus.php?id=<?php echo $data['kode']; ?> ">DELETE</a></td>
+					<td> <a href="blog_edit.php?id=<?php echo base64_encode($data['id_avizu']); ?>">EDIT</a></td>
+					<td> <a href="blog_hapus.php?id=<?php echo $data['id_avizu']; ?> ">DELETE</a></td>
 				</tr>
 			<?php
 				$no++; // Tambah 1 setiap kali looping
@@ -134,10 +134,10 @@ error_reporting(0); ?>
 
 	<?php
 	// Buat query untuk menghitung semua jumlah data
-	$sql2 = mysqli_query($konek, "SELECT COUNT(*) AS jumlah FROM tbl_blog");
+	$sql2 = mysqli_query($konek, "SELECT COUNT(*) AS TOTAL FROM tbla_avizu");
 	$get_jumlah = mysqli_fetch_array($sql2);
 
-	$jumlah_page = ceil($get_jumlah['jumlah'] / $limit); // Hitung jumlah halamannya
+	$jumlah_page = ceil($get_jumlah['TOTAL'] / $limit); // Hitung jumlah halamannya
 	$jumlah_number = 3; // Tentukan jumlah link number sebelum dan sesudah page yang aktif
 	$start_number = ($page > $jumlah_number) ? $page - $jumlah_number : 1; // Untuk awal link number
 	$end_number = ($page < ($jumlah_page - $jumlah_number)) ? $page + $jumlah_number : $jumlah_page; // Untuk akhir link number
