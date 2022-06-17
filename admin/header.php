@@ -50,6 +50,8 @@
               <li><a href="blog_tampil.php">Lista Avizu</a></li>
               <li><a href="project_add.php">Aumenta Aktividade Missa</a></li>
               <li><a href="project_tampil.php">Lista Aktividade Missa</a></li>
+              <li><a href="kartorio_amnta.php">Aumenta Aktividade Kartorio</a></li>
+              <li><a href="kartorio_fosai.php">Lista Aktividade Kartorio</a></li>
 
               <!-- <li><a href="folio_add.php">Input Galeri</a></li>
               <li><a href="folio_tampil.php">Daftar Galeri</a></li>
@@ -58,13 +60,13 @@
             </ul>
           </li>
       </div>
-      <!-- <div class="admin-menu">
-        <h5 class="sidenav-heading">Pesan</h5>
+      <div class="admin-menu">
+        <h5 class="sidenav-heading">Mensagem</h5>
         <ul id="side-admin-menu" class="side-menu list-unstyled">
-          <li> <a href="tampil_pesan.php"> <i class="icon-screen"> </i>Pesan Masuk</a></li>
-          <li> <a href="tampil_pesan_read.php"> <i class="icon-screen"> </i>Pesan Telah Dibaca</a></li>
+          <li> <a href="fosai_mensagem.php"> <i class="icon-screen"> </i>Mensagem Tama</a></li>
+          <li> <a href="fosai_mensagem_lee.php"> <i class="icon-screen"> </i>Mensagem Le'e Ona</a></li>
         </ul>
-      </div> -->
+      </div>
     </div>
   </nav>
 
@@ -152,7 +154,7 @@
                   </ul>
                 </li> -->
               <!-- Log out-->
-              <li class="nav-item"><a href="keluar.php" class="nav-link logout"> <span class="d-none d-sm-inline-block">SAI</span><i class="fa fa-sign-out"></i></a></li>
+              <li class="nav-item"><a href="logout.php" class="nav-link logout"> <span class="d-none d-sm-inline-block">SAI</span><i class="fa fa-sign-out"></i></a></li>
             </ul>
           </div>
         </div>
