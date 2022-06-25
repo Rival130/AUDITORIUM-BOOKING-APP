@@ -1,0 +1,202 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all 150ms ease-in-out;
+}
+
+body{
+    font-family: 'poppins';
+}
+
+ul{
+    padding: 0;
+}
+
+li{
+    list-style: none;
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+header{
+    display: flex;
+    padding: .75em 0 .75em 2em;
+    border-bottom: 1px solid #333;
+    align-items: center;
+}
+
+header img{
+    height: 120px;
+    margin-right: 1em;
+}
+
+nav{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+}
+
+nav,
+footer{
+    background-color: #333;
+    padding: 0.75em 1.5em;
+    width: 100%;
+    font-weight: 600;
+    color: white;
+}
+
+.logout{
+    display: flex;
+    justify-content: flex-end;
+}
+.logout ul{
+    display: flex;
+}
+
+.logout li{
+    margin-left: 2em;
+}
+
+.nav-dropdown{
+    display: flex;
+    margin: 0 2em 0 0;
+}
+
+.nav-dropdown li{
+    margin-left: 1.75em;
+}
+
+.navbar-span{
+    display: block;
+}
+
+.dropdown{
+    margin: 0;
+}
+
+.dropdown-menu{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: fit-content;
+}
+
+main{
+    border-bottom: 1px solid #333;
+    display: flex;
+}
+
+.side-navbar{
+    padding: 1em;
+    width: 20%;
+    border-right: 1px solid #333;
+    opacity: 1;
+}
+
+.toggle-button{
+    display: none;
+    align-items: center;
+    margin-right: 20px;
+    cursor: pointer;
+}
+.toggle-button img{
+    height: 20px;
+}
+
+/* project-add.php */
+.statistics{
+    width: 80%;
+    padding: 2.5em;
+}
+
+.statistics h2{
+    margin-bottom: 1em;
+}
+
+.input-area:not(.editor){
+    width: 50%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.input-area:not(.editor) input{
+    width: 300px;
+}
+
+.input-area,
+.editor{
+    margin-bottom: .75em;
+}
+
+div.editor label{
+    margin-bottom: 10em;
+}
+
+footer{
+    display: flex;
+    justify-content: center;
+}
+
+/* project-tampil.php */
+
+.d-flex{
+    display: flex;
+    flex-direction: column;
+}
+
+.card-body{
+    margin-bottom: 2em;
+}
+
+.buttons{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.master{
+    min-height: 7rem;
+}
+
+@media screen and (max-width:75rem){
+    .side-navbar{
+        position: absolute;
+        width: 100%;
+        background: #fff;
+        opacity: 0;
+        border: none;
+        visibility: hidden;
+        box-shadow: 0 0 1em hsla(0, 0%, 20%, .75);
+        transform:translateX(-10px);
+    }
+
+    .side-navbar.active{
+        opacity: 1;
+        visibility: visible;
+        transform:translateX(0);
+    }
+
+    .statistics{
+        width: 100%;
+    }
+
+    .input-area:not(.editor){
+        display: flex;
+        flex-direction: column;
+    }
+
+    .toggle-button{
+        display: flex;
+    }
+
+    .navbar-span{
+        display: none;
+    }
+    
+}

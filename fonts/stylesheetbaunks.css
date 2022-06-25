@@ -1,0 +1,13 @@
+@font-face {
+    font-family: 'Baunk';
+    src: url('BaunkRegular.eot');
+    src: local('Baunk'), local('BaunkRegular'),
+        url('BaunkRegular.eot?#iefix') format('embedded-opentype'),
+        url('BaunkRegular.woff2') format('woff2'),
+        url('BaunkRegular.woff') format('woff'),
+        url('BaunkRegular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+

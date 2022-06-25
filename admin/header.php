@@ -44,7 +44,11 @@
               <!-- <i class="icon-home"></i> -->Inisiu
             </a>
           </li>
-          <li><a href="#exampledropdownDropdown" aria-expanded="false" data-toggle="collapse"> <i class="icon-interface-windows"></i>Mr. Admin</a>
+
+
+
+          <li>
+            <a href="#exampledropdownDropdown" aria-expanded="false" data-toggle="collapse"> <i class="icon-interface-windows"></i>Mr. Admin</a>
             <ul id="exampledropdownDropdown" class="collapse list-unstyled ">
               <li><a href="blog_add.php">Aumenta Avizu </a></li>
               <li><a href="blog_tampil.php">Lista Avizu</a></li>
@@ -59,6 +63,9 @@
               <li><a href="video_tampil.php">Daftar Video</a></li> -->
             </ul>
           </li>
+
+
+          
       </div>
       <div class="admin-menu">
         <h5 class="sidenav-heading">Mensagem</h5>
