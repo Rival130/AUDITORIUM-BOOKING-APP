@@ -13,14 +13,9 @@
         <section class="header medium">
             <h2>Kartorio</h2>
         </section>
-        <?php $qry = mysqli_query($konek, "SELECT * FROM tbla_kartorio where id_kartorio order by id_kartorio limit 1");
-        while ($data = mysqli_fetch_assoc($qry)) { ?>
-            <h1 align="center"> Horário de atendimento: <?php echo $data['h_atend']; ?></h1>
-        <?php } ?>
 
-        <section class="about">
-            <div class="orariu-grid">
-
+        <section class="content about">
+            <div class="avizu-grid">
                 <?php $qry = mysqli_query($konek, "SELECT * FROM tbla_kartorio where id_kartorio order by id_kartorio limit 200");
                 while ($data = mysqli_fetch_assoc($qry)) { ?>
 
@@ -36,8 +31,14 @@
                     </div>
 
                 <?php } ?>
-
             </div>
+
+            <?php $qry = mysqli_query($konek, "SELECT * FROM tbla_kartorio where id_kartorio order by id_kartorio limit 1");
+            while ($data = mysqli_fetch_assoc($qry)) { ?>
+                <aside>
+                    <h1 align="center"> Horário de atendimento: <?php echo $data['h_atend']; ?></h1>
+                </aside>
+            <?php } ?>
         </section>
     </main>
 

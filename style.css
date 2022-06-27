@@ -36,6 +36,14 @@
     font-family: 'celtg';
     src: url(fonts/CELTG___.TTF);
 }
+@font-face {
+    font-family: 'roboto';
+    src: url(fonts/Roboto-Regular.ttf);
+}
+@font-face {
+    font-family: 'poppins';
+    src: url(fonts/Poppins-Regular.ttf);
+}
 
 /* Element Selectors */
 body{
@@ -243,6 +251,14 @@ footer.footer{
             .dropdown a{
                 padding-left: 35px;
             }
+            .dropdown{
+                display: none;
+                overflow:hidden;
+                /* transition: max-height var(--transition); */
+            }
+            .main-links{
+                display: block;
+            }
 
     /* Section with the class of Header */
     .header{
@@ -431,6 +447,13 @@ footer.footer{
     .desc{
         text-align: initial;
     }
+    .assina{
+        height: 3rem;
+        /* padding: 2rem; */
+        display: flex;
+        align-items:center;
+        justify-content: center;
+    }
 
 @media screen and (min-width:60rem){    
     body{
@@ -498,6 +521,7 @@ footer.footer{
         padding: .2em 0;
         margin-left: 2em;
         border-radius: 0 0 .2em .2em;
+        display: flex;
     }
     .dropdown li{
         width: 100%;
@@ -558,5 +582,13 @@ footer.footer{
     }
     .show-false{
         display: none;
+    }
+    /* .assina{
+        position: absolute;
+        top: 70%;
+        right: 25%;
+    } */
+    .assina i{
+        opacity: 0;
     }
 }

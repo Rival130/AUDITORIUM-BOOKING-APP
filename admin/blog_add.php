@@ -1,76 +1,53 @@
 <?php
 include 'header.php'; ?>
-<section class="statistics">
-  <div class="container-fluid">
-    <div class="row d-flex">
-      <div class="col-lg-12">
-        <form method="POST" enctype="multipart/form-data">
-      </div>
-</section>
-<ul class="breadcrumb">
-  <li class="breadcrumb-item"><a href="master.php">Home</a></li>
-  <li class="breadcrumb-item active">Master
-  <li class="breadcrumb-item active"> Publika Avizu</li>
-  </li>
-</ul>
 
 <section class="statistics">
-  <div class="container-fluid">
-    <div class="row d-flex">
-      <div class="col-lg-12">
-
-        <div class="form-group row has-success">
-          <label class="col-sm-2 form-control-label">LORON</label>
-          <div class="col-sm-10">
-            <input type="text" name="txtloron" class="form-control is-valid" placeholder="Loron Avizu">
+<form method="POST" enctype="multipart/form-data">
+          <div class="form-group row has-success">
+            <label class="col-sm-2 form-control-label">LORON</label>
+            <div class="col-sm-10">
+              <input type="text" name="txtloron" class="form-control is-valid" placeholder="Loron Avizu">
+            </div>
           </div>
-        </div>
-        <div class="form-group row has-success">
-          <label class="col-sm-2 form-control-label">TITULU AVIZU</label>
-          <div class="col-sm-10">
-            <input type="text" name="txttitulu" class="form-control is-valid" placeholder="Titulu Avizu / Artikel">
+          <div class="form-group row has-success">
+            <label class="col-sm-2 form-control-label">TITULU AVIZU</label>
+            <div class="col-sm-10">
+              <input type="text" name="txttitulu" class="form-control is-valid" placeholder="Titulu Avizu / Artikel">
+            </div>
           </div>
-        </div>
-        <div class="form-group row has-success">
-          <label class="col-sm-2 form-control-label">DESKRISAUN AVIZU</label>
-          <div class="col-sm-10">
-            <textarea class="ckeditor" id="ckedtor" name="txtdeskrisaun"></textarea>
+          <div class="form-group row has-success">
+            <label class="col-sm-2 form-control-label">DESKRISAUN AVIZU</label>
+            <div class="col-sm-10">
+              <textarea class="ckeditor" id="ckedtor" name="txtdeskrisaun"></textarea>
+            </div>
           </div>
-        </div>
-        <div class="form-group row has-success">
-          <label class="col-sm-2 form-control-label">DATA PUBLIKA</label>
-          <div class="col-sm-10">
-            <input type="date" name="txtdata" class="form-control is-valid">
+          <div class="form-group row has-success">
+            <label class="col-sm-2 form-control-label">DATA PUBLIKA</label>
+            <div class="col-sm-10">
+              <input type="date" name="txtdata" class="form-control is-valid">
+            </div>
           </div>
-        </div>
-        <div class="form-group row has-success">
-          <label class="col-sm-2 form-control-label">USER</label>
-          <div class="col-sm-10">
-            <input type="text" name="txtuser" class="form-control is-valid" placeholder="Naran Publika ">
+          <div class="form-group row has-success">
+            <label class="col-sm-2 form-control-label">USER</label>
+            <div class="col-sm-10">
+              <input type="text" name="txtuser" class="form-control is-valid" placeholder="Naran Publika ">
+            </div>
           </div>
-        </div>
-        <div class="form-group row has-success">
-          <label class="col-sm-2 form-control-label">STATUS</label>
-          <div class="col-sm-10">
-            <input type="text" name="txtstatus" class="form-control is-valid" placeholder="Status Avizu">
+          <div class="form-group row has-success">
+            <label class="col-sm-2 form-control-label">STATUS</label>
+            <div class="col-sm-10">
+              <input type="text" name="txtstatus" class="form-control is-valid" placeholder="Status Avizu">
+            </div>
           </div>
-        </div>
-        <div class="form-group row has-success">
-          <label class="col-sm-2 form-control-label">FIGURA</label>
-          <div class="col-sm-10">
-            <input type="file" name="txtfigura" class="form-control is-valid" placeholder="#">
+          <div class="form-group row has-success">
+            <label class="col-sm-2 form-control-label">FIGURA</label>
+            <div class="col-sm-10">
+              <input type="file" name="txtfigura" class="form-control is-valid" placeholder="#">
+            </div>
           </div>
-        </div>
-
-        <input type="submit" name="btnsimpan" class="btn btn-primary" value="PUBLIKA AVIZU">
-      </div>
-    </div>
-  </div>
-</section>
+          <input type="submit" name="btnsimpan" class="btn btn-primary" value="PUBLIKA AVIZU">
 </form>
-
-
-
+</section>
 
 <?php
 if (isset($_POST["btnsimpan"])) {
@@ -96,10 +73,5 @@ if (isset($_POST["btnsimpan"])) {
   }
 }
 ?>
-
-
-
-
-
 
 <?php include 'footer.php'; ?>

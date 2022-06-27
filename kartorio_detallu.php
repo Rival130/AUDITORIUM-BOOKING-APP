@@ -59,7 +59,8 @@ $no++;
 
                 <div class="padre">                        
                     <h3>Padre Paroco</h3>
-                    <?php echo $data['pdre_prco']; ?>
+                    <div class="assina"><i>sign here</i></div>
+                    <div><?php echo $data['pdre_prco']; ?></div>
                 </div>
 
             </div>

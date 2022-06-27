@@ -1,23 +1,14 @@
 <?php
 include 'header.php'; ?>
-<section class="statistics">
-  <div class="container-fluid">
-    <div class="row d-flex">
-      <div class="col-lg-12">
-        <form method="POST" enctype="multipart/form-data">
-      </div>
-</section>
-<ul class="breadcrumb">
-  <li class="breadcrumb-item"><a href="master.php">Home</a></li>
-  <li class="breadcrumb-item active">Mr. Admin
-  <li class="breadcrumb-item active"> Aumenta Aktividade</li>
-  </li>
-</ul>
 
 <section class="statistics">
-  <div class="container-fluid">
-    <div class="row d-flex">
-      <div class="col-lg-12">
+   <form method="POST" enctype="multipart/form-data">
+      <!-- <ul class="breadcrumb">
+        <li class="breadcrumb-item"><a href="master.php">Home</a></li>
+        <li class="breadcrumb-item active">Mr. Admin
+        <li class="breadcrumb-item active"> Aumenta Aktividade</li>
+        </li>
+      </ul> -->
 
         <div class="form-group row has-success">
           <label class="col-sm-2 form-control-label">Kartorio Kona-ba</label>
@@ -67,19 +58,16 @@ include 'header.php'; ?>
             <input type="text" name="txtpadre" value="" class="form-control is-valid" placeholder="Padre Paroco's naran">
           </div>
         </div>
-        <!--   <div class="form-group row has-success">
-                      <label class="col-sm-2 form-control-label">Gambar </label>
-                      <div class="col-sm-10">
-                        <input type="file" name="txtgambar" class="form-control is-valid" placeholder="Status Berita">
-                      </div>
-                  </div> -->
-
+        <!-- <div class="form-group row has-success">
+          <label class="col-sm-2 form-control-label">Gambar </label>
+          <div class="col-sm-10">
+            <input type="file" name="txtgambar" class="form-control is-valid" placeholder="Status Berita">
+          </div>
+        </div> -->
         <input type="submit" name="btnrai" class="btn btn-primary" value="RAI AKTIVIDADE">
-      </div>
-    </div>
-  </div>
+  </form>
 </section>
-</form>
+
 <?php
 if (isset($_POST["btnrai"])) {
   $txtkrtorioknba = $_POST['txtkrtorioknba'];
@@ -105,10 +93,5 @@ if (isset($_POST["btnrai"])) {
   // }
 }
 ?>
-
-
-
-
-
 
 <?php include 'footer.php'; ?>

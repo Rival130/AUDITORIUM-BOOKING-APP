@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="css/style.css">
     <title>LOGIN ADMIN</title>
   </head>
 
@@ -18,8 +19,10 @@
           <label for="login-password">Password</label>
           <input id="login-password" type="password" name="txtpassword" required data-msg="Please enter your password">
 
-          <button type="submit" name="btnlogin">Log In</button>
-          <!-- <h5><a href="../index.php" class="btn">Back</a></h5> -->
+          <div class="buttons">
+            <button type="submit" name="btnlogin">Log In</button>
+            <button><a href="../index.php">Back</a></button>
+          </div>
         </form>
     </div>
 
