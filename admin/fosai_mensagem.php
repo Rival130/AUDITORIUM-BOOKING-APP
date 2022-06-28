@@ -27,14 +27,15 @@ error_reporting(0); ?>
             display: inline-block;
         }
 
-        .pagination li {
-            color: black;
-            float: left;
-            padding: 8px 16px;
-            text-decoration: none;
-            transition: background-color .3s;
-            border: 2px solid #ddd;
-        }
+		.pagination li {
+			color: black;
+			float: left;
+			padding: 8px 16px;
+			text-decoration: none;
+			transition: background-color .3s;
+			border: 1px solid #ddd;
+		    margin: 0 .2rem;
+		}
 
         .pagination li.active {
             background-color: #4CAF50;

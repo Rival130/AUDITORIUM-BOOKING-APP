@@ -23,6 +23,7 @@ include 'header.php'; ?>
           </select>
       </div>
     </div>
+
     <div class="form-group row has-success">
       <label class="col-sm-2 form-control-label">Titulu Kartorio</label>
       <div class="col-sm-10">
@@ -35,6 +36,7 @@ include 'header.php'; ?>
             <option>ATU HALO REJISTRASAUN MISSA</option>
           </select>
       </div>
+    </div>
 
       <div class="form-group row has-success">
         <label class="col-sm-2 form-control-label"> DATA PUBLIKA</label>
@@ -42,13 +44,14 @@ include 'header.php'; ?>
           <input type="date" name="txtdata" class="form-control is-valid">
         </div>
       </div>
-    </div>
+
     <div class="form-group row has-success">
-      <label class="col-sm-2 form-control-label">Deskrisaun Deklarasun</label>
+      <label class="col-sm-2 form-control-label">DESKRISAUN DEKLARASAUN</label>
       <div class="col-sm-10">
         <textarea class="ckeditor" id="ckedtor" name="txtdeskrisaun"></textarea>
       </div>
     </div>
+
     <!-- <div class="form-group row has-success">
       <label class="col-sm-2 form-control-label">Folin</label>
       <div class="col-sm-10">
@@ -123,4 +126,8 @@ if (isset($_POST["btnrai"])) {
 <?php
   }
 }
+?>
+
+<?php
+include 'footer.php';
 ?>

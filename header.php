@@ -25,13 +25,13 @@
                     <a href="#" class="main-links accordion">Administrasaun<img src="img/drop.png" alt="icon"></a>
                     <ul class="dropdown">
                         <li><a href="kartorio.php">Kartoriu</a></li>
-                        <li><a href="">Sakristia</a></li>
-                        <li><a href="">Katekeze</a></li>
+                        <!-- <li><a href="">Sakristia</a></li>
+                        <li><a href="">Katekeze</a></li> -->
                     </ul>
                 </li>
                 <li class="active"><a href="orario.php" class="main-links">Orariu Misa</a></li>
                 <li class="active">
-                    <a href="#" class="main-links">Perfil</a>
+                    <a href="perfil.php" class="main-links">Perfil</a>
                 </li>
             </ul>
         </div>

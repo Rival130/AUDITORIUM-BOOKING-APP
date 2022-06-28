@@ -547,7 +547,7 @@ footer.footer{
         grid-template-columns: repeat(4,1fr);
     }
     .orariu-grid{
-        grid-template-columns: repeat(4,1fr);
+        grid-template-columns: repeat(3,350px);
     }
     .avizu-grid{
         grid-template-columns: repeat(3,1fr);
@@ -591,4 +591,7 @@ footer.footer{
     .assina i{
         opacity: 0;
     }
+    /* .padre{
+        margin: 100rem 0 0 0;
+    } */
 }

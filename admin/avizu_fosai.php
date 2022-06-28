@@ -7,7 +7,6 @@
 			border-collapse: collapse;
 			width: 100%;
 		}
-
 		th,
 		td {
 			text-align: left;
@@ -34,6 +33,7 @@
 			text-decoration: none;
 			transition: background-color .3s;
 			border: 1px solid #ddd;
+		    margin: 0 .2rem;
 		}
 
 		.pagination li.active {

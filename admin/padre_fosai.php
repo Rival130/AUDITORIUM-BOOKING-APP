@@ -23,23 +23,17 @@ error_reporting(0); ?>
 			color: white;
 		}
 
-
-
-
-		.pagination {
-			display: inline-block;
-		}
-
 		.pagination li {
 			color: black;
 			float: left;
 			padding: 8px 16px;
 			text-decoration: none;
 			transition: background-color .3s;
-			border: 2px solid #ddd;
+			border: 1px solid #ddd;
+		    margin: 0 .2rem;
 		}
 
-		pagination li.active {
+		.pagination li.active {
 			background-color: #4CAF50;
 			color: white;
 			border: 0px solid #4CAF50;

@@ -20,24 +20,28 @@ include 'header.php'; ?>
           </select>
       </div>
     </div>
+
     <div class="form-group row has-success">
       <label class="col-sm-2 form-control-label">TITULU AVIZU</label>
       <div class="col-sm-10">
         <input type="text" name="txttitulu" class="form-control is-valid" placeholder="Titulu Avizu / Artikel">
       </div>
     </div>
+
     <div class="form-group row has-success">
       <label class="col-sm-2 form-control-label">DESKRISAUN AVIZU</label>
       <div class="col-sm-10">
         <textarea class="ckeditor" id="ckedtor" name="txtdeskrisaun"></textarea>
       </div>
     </div>
+
     <div class="form-group row has-success">
       <label class="col-sm-2 form-control-label">DATA PUBLIKA</label>
       <div class="col-sm-10">
         <input type="date" name="txtdata" class="form-control is-valid">
       </div>
     </div>
+
     <div class="form-group row has-success">
       <label class="col-sm-2 form-control-label">Naran Husi Editor</label>
       <div class="col-sm-10">
@@ -49,18 +53,20 @@ include 'header.php'; ?>
           </select>
       </div>
     </div>
+
     <div class="form-group row has-success">
       <label class="col-sm-2 form-control-label">STATUS</label>
       <div class="col-sm-10">
         <input type="text" name="txtstatus" class="form-control is-valid" placeholder="Status Avizu">
       </div>
     </div>
+
     <!-- <div class="form-group row has-success">
-            <label class="col-sm-2 form-control-label">FIGURA</label>
-            <div class="col-sm-10">
-              <input type="file" name="txtfigura" class="form-control is-valid" placeholder="#">
-            </div>
-          </div> -->
+      <label class="col-sm-2 form-control-label">FIGURA</label>
+      <div class="col-sm-10">
+        <input type="file" name="txtfigura" class="form-control is-valid" placeholder="#">
+      </div>
+    </div> -->
     <input type="submit" name="btnsimpan" class="btn btn-primary" value="PUBLIKA AVIZU">
   </form>
 </section>
