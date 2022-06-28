@@ -1,29 +1,22 @@
 <?php
 include 'header.php'; ?>
 <section class="statistics">
-  <div class="container-fluid">
-    <div class="row d-flex">
-      <div class="col-lg-12">
-        <form method="POST" enctype="multipart/form-data">
-      </div>
-</section>
-<ul class="breadcrumb">
-  <li class="breadcrumb-item"><a href="master.php">Home</a></li>
-  <li class="breadcrumb-item active">Mr. Admin
-  <li class="breadcrumb-item active"> Aumenta Padre</li>
-  </li>
-</ul>
+  <form method="POST" enctype="multipart/form-data">
 
-<section class="statistics">
-  <div class="container-fluid">
-    <div class="row d-flex">
-      <div class="col-lg-12">
+    <!-- <ul class="breadcrumb">
+      <li class="breadcrumb-item"><a href="master.php">Home</a></li>
+      <li class="breadcrumb-item active">Mr. Admin
+      <li class="breadcrumb-item active"> Aumenta Padre</li>
+      </li>
+    </ul> -->
+
         <div class="form-group row has-success">
           <label class="col-sm-2 form-control-label">NARAN KOMPLETU</label>
           <div class="col-sm-10">
             <input type="text" name="txtpadre" class="form-control is-valid" placeholder="Prense naran">
           </div>
         </div>
+
         <div class="form-group row has-success">
           <label class="col-sm-2 form-control-label"> Kategoria Nu'udar Padre</label>
           <div class="col-sm-10">
@@ -35,12 +28,12 @@ include 'header.php'; ?>
               </select>
           </div>
         </div>
+
         <input type="submit" name="btnrai" class="btn btn-primary" value="RAI AKTIVIDADE">
-      </div>
-    </div>
-  </div>
+  
+  </form>
 </section>
-</form>
+
 <?php
 if (isset($_POST["btnrai"])) {
   $txtpadre = $_POST['txtpadre'];
