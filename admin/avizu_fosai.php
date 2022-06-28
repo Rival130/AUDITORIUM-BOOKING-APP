@@ -7,21 +7,26 @@
 			border-collapse: collapse;
 			width: 100%;
 		}
+
 		th,
 		td {
 			text-align: left;
 			padding: 8px;
 		}
+
 		tr:nth-child(even) {
 			background-color: #f2f2f2
 		}
+
 		th {
 			background-color: #4CAF50;
 			color: white;
 		}
+
 		.pagination {
 			display: inline-block;
 		}
+
 		.pagination li {
 			color: black;
 			float: left;
@@ -30,11 +35,13 @@
 			transition: background-color .3s;
 			border: 1px solid #ddd;
 		}
+
 		.pagination li.active {
 			background-color: #4CAF50;
 			color: white;
 			border: 0px solid #4CAF50;
 		}
+
 		.pagination li:hover:not(.active) {
 			background-color: #ddd;
 		}
@@ -78,8 +85,8 @@
 						<td> <?php echo $data['loron']; ?></td>
 						<td> <?php echo $data['user']; ?></td>
 						<td> <?php echo $data['status']; ?></td>
-						<td> <a href="blog_edit.php?id=<?php echo base64_encode($data['id_avizu']); ?>">EDIT</a></td>
-						<td> <a href="blog_hapus.php?id=<?php echo $data['id_avizu']; ?> ">DELETE</a></td>
+						<td> <a href="avizu_edit.php?id=<?php echo base64_encode($data['id_avizu']); ?>">EDIT</a></td>
+						<td> <a href="avizu_apga.php?id=<?php echo $data['id_avizu']; ?> ">DELETE</a></td>
 					</tr>
 				<?php
 					$no++; // Tambah 1 setiap kali looping
@@ -100,8 +107,8 @@
 		} else { // Jika page bukan page ke 1
 			$link_prev = ($page > 1) ? $page - 1 : 1;
 		?>
-			<li><a href="blog_tampil.php?page=1">DEPOIS</a></li>
-			<li><a href="blog_tampil.php?page=<?php echo $link_prev; ?>">&laquo;</a></li>
+			<li><a href="avizu_fosai.php?page=1">DEPOIS</a></li>
+			<li><a href="avizu_fosai.php?page=<?php echo $link_prev; ?>">&laquo;</a></li>
 		<?php
 		}
 		?>
@@ -120,7 +127,7 @@
 		for ($i = $start_number; $i <= $end_number; $i++) {
 			$link_active = ($page == $i) ? ' class="active"' : '';
 		?>
-			<li<?php echo $link_active; ?>><a href="blog_tampil.php?page=<?php echo $i; ?>"><?php echo $i; ?></a></li>
+			<li<?php echo $link_active; ?>><a href="avizu_fosai.php?page=<?php echo $i; ?>"><?php echo $i; ?></a></li>
 			<?php
 		}
 			?>
@@ -131,17 +138,17 @@
 			if ($page == $jumlah_page) { // Jika page terakhir
 			?>
 				<li class="disabled"><a href="#">&raquo;</a></li>
-				<li class="disabled"><a href="#">SELANJUTNYA</a></li>
+				<li class="disabled"><a href="#">DEPOIS</a></li>
 			<?php
 			} else { // Jika Bukan page terakhir
 				$link_next = ($page < $jumlah_page) ? $page + 1 : $jumlah_page;
 			?>
-				<li><a href="blog_tampil.php?page=<?php echo $link_next; ?>">&raquo;</a></li>
-				<li><a href="blog_tampil.php?page=<?php echo $jumlah_page; ?>">SELANJUTNYA</a></li>
+				<li><a href="avizu_fosai.php?page=<?php echo $link_next; ?>">&raquo;</a></li>
+				<li><a href="avizu_fosai.php?page=<?php echo $jumlah_page; ?>">DEPOIS</a></li>
 			<?php
 			}
 			?>
 	</ul>
 </section>
 
-	<?php include 'footer.php'; ?>
+<?php include 'footer.php'; ?>

@@ -81,12 +81,14 @@
             <li>
               <a class="accordion">Mr. Admin</a>
               <ul class="panel">
-                <li><a href="blog_add.php">Aumenta Avizu </a></li>
-                <li><a href="blog_tampil.php">Lista Avizu</a></li>
-                <li><a href="project_add.php">Aumenta Aktividade Missa</a></li>
-                <li><a href="project_tampil.php">Lista Aktividade Missa</a></li>
+                <li><a href="avizu_aum.php">Aumenta Avizu </a></li>
+                <li><a href="avizu_fosai.php">Lista Avizu</a></li>
+                <li><a href="missa_aum.php">Aumenta Aktividade Missa</a></li>
+                <li><a href="missa_fosai.php">Lista Aktividade Missa</a></li>
                 <li><a href="kartorio_amnta.php">Aumenta Aktividade Kartorio</a></li>
                 <li><a href="kartorio_fosai.php">Lista Aktividade Kartorio</a></li>
+                <li><a href="padre_aum.php">Aumenta Padre</a></li>
+                <li><a href="padre_fosai.php">Lista Padre</a></li>
 
                 <!-- <li><a href="folio_add.php">Input Galeri</a></li>
                 <li><a href="folio_tampil.php">Daftar Galeri</a></li>
@@ -108,10 +110,10 @@
       </div>
     </aside>
 
-<script src="../main.js"></script>
-<!-- <script src="../accordion.js"></script> -->
-<script src="mainacc.js"></script>
-  
+    <script src="../main.js"></script>
+    <!-- <script src="../accordion.js"></script> -->
+    <script src="mainacc.js"></script>
+
     <!-- <header class="">
       <nav class="">
         <div class="">

@@ -43,26 +43,44 @@ $no++;
                 <table class="tabela-avizu" border="1" cellpadding="10" cellspacing="1" style="width:500px">
                     <thead>
                         <tr>
-                            <th>Nu.</th>
+                            <!-- <th>Nu.</th> -->
                             <th>DESKRISAUN DEKLARASAUN</th>
-                            <th>FOLIN</th>
+                            <!-- <th>FOLIN</th> -->
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td align="center"><?php echo $no ?></td>
+                            <!-- <td align="center"><?php echo $no ?></td> -->
                             <td align="center"><?php echo $data['krtorio_deskrisaun']; ?></td>
-                            <td align="center">$ <?php echo $data['folin']; ?></td>
+                            <!-- <td align="center">$ <?php echo $data['folin']; ?></td> -->
                         </tr>
                     </tbody>
                 </table>
 
-                <div class="padre">                        
+                <!-- <div class="padre">
                     <h3>Padre Paroco</h3>
                     <div class="assina"><i>sign here</i></div>
                     <div><?php echo $data['pdre_prco']; ?></div>
-                </div>
+                </div> -->
+                <div class="padre" align="right">
+                    <table border="0" cellpadding="" cellspacing="50" style="width:500px">
+                        <thead>
+                            <tr>
+                                <th>Padre Paroco</th>
+                            </tr>
+                        </thead>
 
+                        <tbody>
+                            <tr>
+                                <?php
+                                $qry = mysqli_query($konek, "SELECT * FROM tbla_padre WHERE pdre_kategoria='Padre Paroco'");
+                                while ($data = mysqli_fetch_assoc($qry)) { ?>
+                                    <td align="center"><?php echo $data['naran_padre']; ?></td>
+                                <?php } ?>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </section>
     </section>

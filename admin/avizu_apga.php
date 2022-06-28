@@ -5,5 +5,5 @@ if (isset($_GET['id'])) {
 	$lokasi = $data['figura'];
 	$hapus_gambar = "../img/blog/$lokasi";
 	unlink($hapus_gambar);
-	header('location: blog_tampil.php');
+	header('location: avizu_fosai.php');
 }

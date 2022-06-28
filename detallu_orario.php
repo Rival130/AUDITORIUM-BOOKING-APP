@@ -42,7 +42,27 @@ $data  = mysqli_fetch_array($sqlku);
                 </div>
 
                 <p class="show-true"><?php echo $data['deskrisaun']; ?></p>
+                <div class="padre" align="right">
+                    <table border="0" cellpadding="" cellspacing="50" style="width:500px">
+                        <thead>
+                            <tr>
+                                <th>Padre Paroco</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <?php
+                                $qry = mysqli_query($konek, "SELECT * FROM tbla_padre WHERE pdre_kategoria='Padre Paroco'");
+                                while ($data = mysqli_fetch_assoc($qry)) { ?>
+                                    <td align="center"><?php echo $data['naran_padre']; ?></td>
+                                <?php } ?>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
+
         </section>
 
     </section>

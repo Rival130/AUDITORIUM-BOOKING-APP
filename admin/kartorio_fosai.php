@@ -7,21 +7,26 @@ error_reporting(0); ?>
 			border-collapse: collapse;
 			width: 100%;
 		}
+
 		th,
 		td {
 			text-align: left;
 			padding: 8px;
 		}
+
 		tr:nth-child(even) {
 			background-color: #f2f2f2
 		}
+
 		th {
 			background-color: #4CAF50;
 			color: white;
 		}
+
 		.pagination {
 			display: inline-block;
 		}
+
 		.pagination li {
 			color: black;
 			float: left;
@@ -30,11 +35,13 @@ error_reporting(0); ?>
 			transition: background-color .3s;
 			border: 2px solid #ddd;
 		}
+
 		.pagination li.active {
 			background-color: #4CAF50;
 			color: white;
 			border: 0px solid #4CAF50;
 		}
+
 		.pagination li:hover:not(.active) {
 			background-color: #ddd;
 		}
@@ -52,9 +59,9 @@ error_reporting(0); ?>
 					<th>KARTORIO KONA-BA</th>
 					<th>KARTORIO TITULU</th>
 					<th>DESKRISAUN AKTIVIDADE</th>
-					<th>FOLIN</th>
+					<!-- <th>FOLIN</th> -->
 					<th>DATA</th>
-					<th>PADRE PAROCO</th>
+					<!-- <th>PADRE PAROCO</th> -->
 					<th>NARAN EDITOR</th>
 					<th>HORAS ATENDIMENTO</th>
 					<th colspan="2">ASAUN</th>
@@ -81,9 +88,9 @@ error_reporting(0); ?>
 						<td> <?php echo $data['krtorio_knba']; ?></td>
 						<td> <?php echo $data['krtorio_titulu']; ?></td>
 						<td> <?php echo $data['krtorio_deskrisaun']; ?></td>
-						<td> <?php echo $data['folin']; ?></td>
+						<!-- <td> <?php echo $data['folin']; ?></td> -->
 						<td> <?php echo $data['data_publika']; ?></td>
-						<td> <?php echo $data['pdre_prco']; ?></td>
+						<!-- <td> <?php echo $data['naran_padre']; ?></td> -->
 						<td> <?php echo $data['user']; ?></td>
 						<td> <?php echo $data['h_atend']; ?></td>
 
@@ -110,7 +117,7 @@ error_reporting(0); ?>
 		} else { // Jika page bukan page ke 1
 			$link_prev = ($page > 1) ? $page - 1 : 1;
 		?>
-			<li><a href="kartorio_fosai.php?page=1">DEPOIS</a></li>
+			<li><a href="kartorio_fosai.php?page=1">ANTES></li>
 			<li><a href="kartorio_fosai.php?page=<?php echo $link_prev; ?>">&laquo;</a></li>
 		<?php
 		}
@@ -143,18 +150,18 @@ error_reporting(0); ?>
 			if ($page == $jumlah_page) { // Jika page terakhir
 			?>
 				<li class="disabled"><a href="#">&raquo;</a></li>
-				<li class="disabled"><a href="#">SELANJUTNYA</a></li>
+				<li class="disabled"><a href="#">DEPOIS</a></li>
 			<?php
 			} else { // Jika Bukan page terakhir
 				$link_next = ($page < $jumlah_page) ? $page + 1 : $jumlah_page;
 			?>
 				<li><a href="kartorio_fosai.php?page=<?php echo $link_next; ?>">&raquo;</a></li>
-				<li><a href="kartorio_fosai.php?page=<?php echo $jumlah_page; ?>">SELANJUTNYA</a></li>
+				<li><a href="kartorio_fosai.php?page=<?php echo $jumlah_page; ?>">DEPOIS</a></li>
 			<?php
 			}
 			?>
-	</ul>	
+	</ul>
 </section>
 
 
-	<?php include 'footer.php'; ?>
+<?php include 'footer.php'; ?>

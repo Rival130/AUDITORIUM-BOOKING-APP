@@ -7,21 +7,26 @@ error_reporting(0); ?>
             border-collapse: collapse;
             width: 100%;
         }
+
         th,
         td {
             text-align: left;
             padding: 8px;
         }
+
         tr:nth-child(even) {
             background-color: #f2f2f2
         }
+
         th {
             background-color: #4CAF50;
             color: white;
         }
+
         .pagination {
             display: inline-block;
         }
+
         .pagination li {
             color: black;
             float: left;
@@ -30,11 +35,13 @@ error_reporting(0); ?>
             transition: background-color .3s;
             border: 2px solid #ddd;
         }
+
         .pagination li.active {
             background-color: #4CAF50;
             color: white;
             border: 0px solid #4CAF50;
         }
+
         .pagination li:hover:not(.active) {
             background-color: #ddd;
         }
@@ -134,16 +141,16 @@ error_reporting(0); ?>
             if ($page == $jumlah_page) { // Jika page terakhir
             ?>
                 <li class="disabled"><a href="#">&raquo;</a></li>
-                <li class="disabled"><a href="#">SELANJUTNYA</a></li>
+                <li class="disabled"><a href="#">DEPOIS</a></li>
             <?php
             } else { // Jika Bukan page terakhir
                 $link_next = ($page < $jumlah_page) ? $page + 1 : $jumlah_page;
             ?>
                 <li><a href="fosai_mensagem_lee.php?page=<?php echo $link_next; ?>">&raquo;</a></li>
-                <li><a href="fosai_mensagem_lee.php?page=<?php echo $jumlah_page; ?>">SELANJUTNYA</a></li>
+                <li><a href="fosai_mensagem_lee.php?page=<?php echo $jumlah_page; ?>">DEPOIS</a></li>
             <?php
             }
             ?>
     </ul>
 </section>
-    <?php include 'footer.php'; ?>
+<?php include 'footer.php'; ?>
