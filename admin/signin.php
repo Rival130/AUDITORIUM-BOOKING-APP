@@ -1,57 +1,75 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="css/style.css">
-    <title>LOGIN ADMIN</title>
+    <title>Sign Up &mdash; Auditorium Booking</title>
   </head>
 
   <body class="login">
-    <div class="logo-logo">
-      <img src="../img/fect.png" alt="">
-      <img src="../img/logofect.png" alt="">
-    </div>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Auth navigation">
+        <a href="../index.php" class="brand">
+          <img src="../img/logobooking.png" alt="FECT Auditorium Logo">
+          <span>FECT Auditorium</span>
+        </a>
+        <div class="links" style="display: block; position: static; background: transparent; padding: 0; box-shadow: none; border: none;">
+          <ul>
+            <li><a href="index.php" class="nav-cta">Fila</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
 
-    <div class="logo-sistema">
-      <img src="../img/logobooking.png" alt="">
-    </div>
+    <main class="auth-page">
+      <div class="auth-card">
+        <div class="logo-logo">
+          <img src="../img/fect.png" alt="FECT">
+          <img src="../img/logofect.png" alt="FECT Logo">
+        </div>
 
-    <div class="form-login">
-        <form  action="signup.php" method="POST">
-          <!-- <label for="login-username">Username</label> -->
-          <input id="login-username" type="text" name="txtusername" required data-msg="Please enter your username" placeholder="Username">
+        <div class="logo-sistema">
+          <img src="../img/logobooking.png" alt="Auditorium Booking System">
+        </div>
 
-          <!-- <label for="login-email">e-mail</label> -->
-          <input id="login-email" type="text" name="txtemail" required data-msg="Please enter your email" placeholder="E-mail">
+        <div class="auth-header">
+          <h1>Create Account</h1>
+          <p>Register to request auditorium bookings</p>
+        </div>
 
-          <!-- <label for="login-phone">Phone Number</label> -->
-          <!-- <input id="login-phone" type="text" name="txtphone" required data-msg="Please enter your phone number" placeholder="Phone Number"> -->
+        <div class="form-login">
+          <form action="signup.php" method="POST">
+            <div class="field-group">
+              <label for="login-username">Username</label>
+              <input id="login-username" type="text" name="txtusername" required data-msg="Please enter your username" placeholder="Choose a username" autocomplete="username">
+            </div>
 
-          <!-- <label for="login-password">Password</label> -->
-          <input id="login-password" type="password" name="txtpassword" required data-msg="Please enter your password" placeholder="Password">
+            <div class="field-group">
+              <label for="login-email">E-mail</label>
+              <input id="login-email" type="email" name="txtemail" required data-msg="Please enter your email" placeholder="you@example.com" autocomplete="email">
+            </div>
 
-          <div class="buttons">
-            <button type="submit" name="btnrai">Sign In</button>
-            <!-- <button><a href="../index.php">Back</a></button> -->
-          </div>
+            <div class="field-group">
+              <label for="login-password">Password</label>
+              <input id="login-password" type="password" name="txtpassword" required data-msg="Please enter your password" placeholder="Create a password" autocomplete="new-password">
+            </div>
 
-          <div class="signin">
-            <a href="index.php">Fila</a>
-          </div>
-        </form>
-    </div>
+            <div class="buttons">
+              <button type="submit" name="btnrai">Sign In</button>
+            </div>
 
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/popper.js/umd/popper.min.js"> </script>
-    <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
-    <script src="js/grasp_mobile_progress_circle-1.0.0.min.js"></script>
-    <script src="vendor/jquery.cookie/jquery.cookie.js"> </script>
-    <script src="vendor/chart.js/Chart.min.js"></script>
-    <script src="vendor/jquery-validation/jquery.validate.min.js"></script>
-    <script src="vendor/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js"></script>
+            <div class="signin">
+              <p>Already have an account? <a href="index.php">Log In here</a></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
 
-    <script src="js/front.js"></script>
+    <footer class="footer">
+      <p>&copy; 2024 Departamento Engenharia Informatica &mdash; FECT Auditorium Booking System</p>
+    </footer>
   </body>
 </html>

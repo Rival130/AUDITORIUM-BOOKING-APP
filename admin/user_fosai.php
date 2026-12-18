@@ -1,70 +1,29 @@
 <?php include 'header.php';
 ?>
 
-<head>
-	<style>
-		table {
-			border-collapse: collapse;
-			width: 100%;
-		}
-		th,
-		td {
-			text-align: left;
-			padding: 8px;
-		}
-
-		tr:nth-child(even) {
-			background-color: #f2f2f2
-		}
-
-		th {
-			background-color: #262e69;
-			color: white;
-		}
-
-		.pagination {
-			display: inline-block;
-		}
-
-		.pagination li {
-			color: black;
-			float: left;
-			padding: 8px 16px;
-			text-decoration: none;
-			transition: background-color .3s;
-			border: 1px solid #ddd;
-		    margin: 0 .2rem;
-		}
-
-		.pagination li.active {
-			background-color: #262e69;
-			color: white;
-			border: 0px solid #262e69;
-		}
-
-		.pagination li:hover:not(.active) {
-			background-color: #ddd;
-		}
-	</style>
-</head>
-
 <section class="statistics">
-	<div class="card-body">
-		<h3>LISTA EVENTU</h3>
+	<div class="admin-card">
+		<div class="card-header-row">
+			<h3>LISTA USER</h3>
+		</div>
+
 		<div class="table-responsive">
 			<table class="table">
-				<tr>
-					<th>NO</th>
-					<th>Username</th>
-					<th>Password</th>
-					<th>Email</th>
-					<th>Nivel</th>
-					<th colspan="2">ASAUN</th>
-				</tr>
-
+				<thead>
+					<tr>
+						<th>NO</th>
+						<th>Username</th>
+						<th>Password</th>
+						<th>Email</th>
+						<th>Nivel</th>
+						<th>ASAUN</th>
+					</tr>
+				</thead>
+				<tbody>
 				<?php
 				// Include / load file koneksaun.php
-				$page = (isset($_GET['page'])) ? $_GET['page'] : 1;
+				$page = (isset($_GET['page'])) ? (int)$_GET['page'] : 1;
+				if ($page < 1) { $page = 1; }
 
 				$limit = 5; // Jumlah data per halamannya
 
@@ -75,78 +34,91 @@
 				$sql = mysqli_query($konek, "SELECT * FROM user LIMIT " . $limit_start . "," . $limit);
 
 				$no = $limit_start + 1; // Untuk penomoran tabel
+				$hasRows = false;
 				while ($data = mysqli_fetch_array($sql)) { // Ambil semua data dari hasil eksekusi $sql
+					$hasRows = true;
+					$nivelBadge = ($data['nivel'] === 'admin') ? 'badge-confirmed' : 'badge-neutral';
 				?>
 					<tr>
-						<td> <?php echo $no; ?></td>
-						<td> <?php echo $data['username']; ?></td>
-						<td> <?php echo $data['password']; ?></td>
-						<td> <?php echo $data['email']; ?></td>
-						<td> <?php echo $data['nivel']; ?></td>
-						<td> <a href="user_edit.php?id=<?php echo base64_encode($data['id_user']); ?>">EDIT</a></td>
-						<td> <a href="user_apga.php?id=<?php echo $data['id_user']; ?> ">DELETE</a></td>
+						<td><?php echo $no; ?></td>
+						<td><strong><?php echo htmlspecialchars($data['username']); ?></strong></td>
+						<td><?php echo htmlspecialchars($data['password']); ?></td>
+						<td><?php echo htmlspecialchars($data['email']); ?></td>
+						<td><span class="badge <?php echo $nivelBadge; ?>"><?php echo htmlspecialchars($data['nivel']); ?></span></td>
+						<td>
+							<div class="action-links">
+								<a class="btn-action btn-edit" href="user_edit.php?id=<?php echo base64_encode($data['id_user']); ?>">EDIT</a>
+								<a class="btn-action btn-delete" href="user_apga.php?id=<?php echo $data['id_user']; ?>">DELETE</a>
+							</div>
+						</td>
 					</tr>
 				<?php
 					$no++; // Tambah 1 setiap kali looping
 				}
+				if (!$hasRows) {
 				?>
+					<tr>
+						<td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-muted);">No users found.</td>
+					</tr>
+				<?php
+				}
+				?>
+				</tbody>
 			</table>
 		</div>
+
+		<div class="pagination-wrapper">
+			<ul class="pagination">
+				<!-- LINK FIRST AND PREV -->
+				<?php
+				if ($page == 1) {
+				?>
+					<li class="disabled"><a href="#">ANTES</a></li>
+					<li class="disabled"><a href="#">&laquo;</a></li>
+				<?php
+				} else {
+					$link_prev = ($page > 1) ? $page - 1 : 1;
+				?>
+					<li><a href="user_fosai.php?page=1">ANTES</a></li>
+					<li><a href="user_fosai.php?page=<?php echo $link_prev; ?>">&laquo;</a></li>
+				<?php
+				}
+				?>
+				<!-- LINK NUMBER -->
+				<?php
+				$sql2 = mysqli_query($konek, "SELECT COUNT(*) AS TOTAL FROM user");
+				$get_jumlah = mysqli_fetch_array($sql2);
+
+				$jumlah_page = max(1, ceil($get_jumlah['TOTAL'] / $limit));
+				$jumlah_number = 3;
+				$start_number = ($page > $jumlah_number) ? $page - $jumlah_number : 1;
+				$end_number = ($page < ($jumlah_page - $jumlah_number)) ? $page + $jumlah_number : $jumlah_page;
+
+				for ($i = $start_number; $i <= $end_number; $i++) {
+					$link_active = ($page == $i) ? ' class="active"' : '';
+				?>
+					<li<?php echo $link_active; ?>><a href="user_fosai.php?page=<?php echo $i; ?>"><?php echo $i; ?></a></li>
+				<?php
+				}
+				?>
+				<!-- LINK NEXT AND LAST -->
+				<?php
+				if ($page >= $jumlah_page) {
+				?>
+					<li class="disabled"><a href="#">&raquo;</a></li>
+					<li class="disabled"><a href="#">DEPOIS</a></li>
+				<?php
+				} else {
+					$link_next = ($page < $jumlah_page) ? $page + 1 : $jumlah_page;
+				?>
+					<li><a href="user_fosai.php?page=<?php echo $link_next; ?>">&raquo;</a></li>
+					<li><a href="user_fosai.php?page=<?php echo $jumlah_page; ?>">DEPOIS</a></li>
+				<?php
+				}
+				?>
+			</ul>
+		</div>
 	</div>
-
-	<ul class="pagination">
-		<!-- LINK FIRST AND PREV -->
-		<?php
-		if ($page == 1) { // Jika page adalah page ke 1, maka disable link PREV
-		?>
-			<li class="disabled"><a href="#">ANTES</a></li>
-			<li class="disabled"><a href="#">&laquo;</a></li>
-		<?php
-		} else { // Jika page bukan page ke 1
-			$link_prev = ($page > 1) ? $page - 1 : 1;
-		?>
-			<li><a href="user_fosai.php?page=1">DEPOIS</a></li>
-			<li><a href="user_fosai.php?page=<?php echo $link_prev; ?>">&laquo;</a></li>
-		<?php
-		}
-		?>
-		<!-- LINK NUMBER -->
-
-		<?php
-		// Buat query untuk menghitung semua jumlah data
-		$sql2 = mysqli_query($konek, "SELECT COUNT(*) AS TOTAL FROM user");
-		$get_jumlah = mysqli_fetch_array($sql2);
-
-		$jumlah_page = ceil($get_jumlah['TOTAL'] / $limit); // Hitung jumlah halamannya
-		$jumlah_number = 3; // Tentukan jumlah link number sebelum dan sesudah page yang aktif
-		$start_number = ($page > $jumlah_number) ? $page - $jumlah_number : 1; // Untuk awal link number
-		$end_number = ($page < ($jumlah_page - $jumlah_number)) ? $page + $jumlah_number : $jumlah_page; // Untuk akhir link number
-
-		for ($i = $start_number; $i <= $end_number; $i++) {
-			$link_active = ($page == $i) ? ' class="active"' : '';
-		?>
-			<li<?php echo $link_active; ?>><a href="user_fosai.php?page=<?php echo $i; ?>"><?php echo $i; ?></a></li>
-			<?php
-		}
-			?>
-			<!-- LINK NEXT AND LAST -->
-			<?php
-			// Jika page sama dengan jumlah page, maka disable link NEXT nya
-			// Artinya page tersebut adalah page terakhir 
-			if ($page == $jumlah_page) { // Jika page terakhir
-			?>
-				<li class="disabled"><a href="#">&raquo;</a></li>
-				<li class="disabled"><a href="#">DEPOIS</a></li>
-			<?php
-			} else { // Jika Bukan page terakhir
-				$link_next = ($page < $jumlah_page) ? $page + 1 : $jumlah_page;
-			?>
-				<li><a href="user_fosai.php?page=<?php echo $link_next; ?>">&raquo;</a></li>
-				<li><a href="user_fosai.php?page=<?php echo $jumlah_page; ?>">DEPOIS</a></li>
-			<?php
-			}
-			?>
-	</ul>
 </section>
 
 <?php include 'footer.php'; ?>

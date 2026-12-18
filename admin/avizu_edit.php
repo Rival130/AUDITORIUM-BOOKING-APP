@@ -5,76 +5,59 @@ $sqlku = mysqli_query($konek, "SELECT * FROM book WHERE id_event='$id'");
 $data  = mysqli_fetch_array($sqlku);
 ?>
 <section class="statistics">
-  <form method="POST" enctype="multipart/form-data">
+  <div class="admin-card form-card">
+    <h3>Edit Event Booking</h3>
+    <form method="POST" enctype="multipart/form-data">
 
-    <div class="form-group row has-success">
-      <label class="col-sm-2 form-control-label">TITLE</label>
-      <div class="col-sm-10">
-        <td><input type="text" name="txttitle" value="<?php echo $data['title'] ?>"></td>
+      <div class="form-group">
+        <label for="txttitle" class="form-control-label">TITLE</label>
+        <input id="txttitle" type="text" name="txttitle" value="<?php echo htmlspecialchars($data['title']); ?>">
       </div>
-    </div>
-    
-    <div class="form-group row has-success">
-      <label class="col-sm-2 form-control-label">ORGANIZER</label>
-      <div class="col-sm-10">
-        <input type="text" name="txtresponsavel" value="<?php echo $data['responsavel'] ?>" class="form-control is-valid" placeholder="JUDUL NEWS / ARTIKEL">
+      
+      <div class="form-group">
+        <label for="txtresponsavel" class="form-control-label">ORGANIZER</label>
+        <input id="txtresponsavel" type="text" name="txtresponsavel" value="<?php echo htmlspecialchars($data['responsavel']); ?>" class="form-control is-valid" placeholder="Organizer Name">
       </div>
-    </div>
 
-    <div class="form-group row has-success">
-      <label class="col-sm-2 form-control-label">PHONE NUMBER</label>
-      <div class="col-sm-10">
-        <input type="text" name="txtphnumber" value="<?php echo $data['phone_nu'] ?>" class="form-control is-valid" placeholder="JUDUL NEWS / ARTIKEL">
+      <div class="form-group">
+        <label for="txtphnumber" class="form-control-label">PHONE NUMBER</label>
+        <input id="txtphnumber" type="text" name="txtphnumber" value="<?php echo htmlspecialchars($data['phone_nu']); ?>" class="form-control is-valid" placeholder="Phone Number">
       </div>
-    </div>
 
-    <div class="form-group row has-success">
-      <label class="col-sm-2 form-control-label">DATE</label>
-      <div class="col-sm-10">
-        <input type="date" name="txtdata" value="<?php echo $data['date'] ?>" class="form-control is-valid">
+      <div class="form-group">
+        <label for="txtdata" class="form-control-label">DATE</label>
+        <input id="txtdata" type="date" name="txtdata" value="<?php echo htmlspecialchars($data['date']); ?>" class="form-control is-valid">
       </div>
-    </div>
 
-    <div class="form-group row has-success">
-      <label class="col-sm-2 form-control-label">START</label>
-      <div class="col-sm-10">
-        <input type="time" name="txtstart" value="<?php echo $data['start'] ?>" class="form-control is-valid">
+      <div class="form-group">
+        <label for="txtstart" class="form-control-label">START</label>
+        <input id="txtstart" type="time" name="txtstart" value="<?php echo htmlspecialchars($data['start']); ?>" class="form-control is-valid">
       </div>
-    </div>
 
-    <div class="form-group row has-success">
-      <label class="col-sm-2 form-control-label">END</label>
-      <div class="col-sm-10">
-        <input type="time" name="txtend" value="<?php echo $data['end'] ?>" class="form-control is-valid">
+      <div class="form-group">
+        <label for="txtend" class="form-control-label">END</label>
+        <input id="txtend" type="time" name="txtend" value="<?php echo htmlspecialchars($data['end']); ?>" class="form-control is-valid">
       </div>
-    </div>
 
-    <div class="form-group row has-success">
-      <label class="col-sm-2 form-control-label">DESCRIPTION</label>
-      <div class="col-sm-10">
-        <textarea class="form-control" id="alamat" placeholder="deskrisaun" name="txtdeskrisaun" required><?php echo $data['desk']; ?></textarea>
+      <div class="form-group">
+        <label for="alamat" class="form-control-label">DESCRIPTION</label>
+        <textarea class="form-control" id="alamat" placeholder="deskrisaun" name="txtdeskrisaun" required><?php echo htmlspecialchars($data['desk']); ?></textarea>
       </div>
-    </div>
 
-    <!-- <div class="form-group row has-success">
-      <label class="col-sm-2 form-control-label">STATUS</label>
-      <div class="col-sm-10">
-        <input type="text" name="txtstatus" value="" class="form-control is-valid" placeholder="Status Berita">
+      <div class="form-group">
+        <label for="txtstatus" class="form-control-label">STATUS</label>
+        <select id="txtstatus" name="txtstatus">
+          <option value="accept" <?php echo ($data['status'] === 'accept') ? 'selected' : ''; ?>>Confirmed</option>
+          <option value="not_accept" <?php echo ($data['status'] === 'not_accept') ? 'selected' : ''; ?>>Unconfirmed</option>
+        </select>
       </div>
-    </div> -->
 
-    <div class="form-group row has-success">
-                        <label style="text-align:justify;" for="nivel">STATUS</label>
-                        <div class="col-sm-2">
-                        <select name="txtstatus">
-                            <option value="accept">Confirmed</option>
-                            <option value="not_accept">Unconfirmed</option>
-                        </select>
-                        </div>
-                    </div>
-
-    <input type="submit" name="btnedit" class="btn btn-primary" value="UPDATE">
-  </form>
+      <div class="form-actions">
+        <input type="submit" name="btnedit" class="btn btn-primary" value="UPDATE">
+        <a href="avizu_fosai.php" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
 </section>
 
 <?php
@@ -88,16 +71,9 @@ if (isset($_POST["btnedit"])) {
   $txtdeskrisaun = $_POST['txtdeskrisaun'];
   $txtstatus = $_POST['txtstatus'];
 
-
-  // $nama_file   = $_FILES['txtfigura']['name'];
-  // $lokasi_file = $_FILES['txtfigura']['tmp_name'];
   $edit = mysqli_query($konek, "UPDATE  book SET title='$txttitle',responsavel='$txtresponsavel',phone_nu='$txtphnumber',date='$txtdata',start='$txtstart',end='$txtend',desk='$txtdeskrisaun', status='$txtstatus' WHERE id_event='$id'");
   if ($edit) {
-    // if (!empty($lokasi_file)) {
-    //   move_uploaded_file($lokasi_file, "../img/blog/$nama_file");
-
 ?>
-
     <script type="text/javascript">
       document.location.href = "avizu_fosai.php";
     </script>
@@ -105,7 +81,6 @@ if (isset($_POST["btnedit"])) {
   } else {
     echo "Iha Problema iha ita nia Coding";
   }
-  // }
 }
 ?>
 

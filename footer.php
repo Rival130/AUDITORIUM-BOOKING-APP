@@ -1,3 +1,3 @@
 <footer class="footer show-false">
-	<marquee  direction="left">© Copyright 2024, Departamento Engenharia Informatica</marquee>
+    <p>&copy; 2024 Departamento Engenharia Informatica &mdash; FECT Auditorium Booking System</p>
 </footer>

@@ -4,13 +4,16 @@
     include 'head.php';
 ?>
 
-    <body>
+<body>
     <?php
         include 'navbar.php';
     ?>
+    <main class="page-body">
         <section class="main">
-            <h3 class="profile-h3">My Profile</h3>
-            
+            <div class="content-card">
+                <h3 class="profile-h3">My Profile</h3>
+                <p class="section-sub">Your registered account information</p>
+                
 <?php
   $username = $_SESSION['username'];
 
@@ -23,31 +26,37 @@
     echo '<section class="detail">
       <table class="detail-table" border="0">
         <tr>
-          <td>Name</td>
+          <td>Username</td>
           <td>:</td>
-          <td>', $row["username"], '</td>
+          <td>', htmlspecialchars($row["username"]), '</td>
         </tr>
 
         <tr>
-          <td>Location</td>
+          <td>Email</td>
           <td>:</td>
-          <td>', $row["email"], '</td>
+          <td>', htmlspecialchars($row["email"]), '</td>
         </tr>
       </table>
     </section>';
   } else {
-    echo "The user does not exist";
+    echo '<div class="empty-state"><p>The user does not exist</p></div>';
   }
 ?>
-            <form class="profile">
-                <div class="buttons">
-                    <button><a href="booking-page.php">Book Now</a></button>
+                <div class="profile">
+                    <div class="buttons">
+                        <a href="booking-page.php" class="btn" style="width: 100%;">Book Now</a>
+                    </div>
                 </div>
-            </form>
 
-            <div class="back">
-                <a href="home.php" style="text-decoration: none;">Fila</a>
+                <div class="back">
+                    <a href="home.php">Fila</a>
+                </div>
             </div>
         </section>
-    </body>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 FECT Auditorium Booking &bull; <a href="logout.php">Log Out</a></p>
+    </footer>
+</body>
 </html>
