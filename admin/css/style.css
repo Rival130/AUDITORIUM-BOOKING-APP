@@ -1,6 +1,7 @@
 :root{
     --color1:hsl(243, 58%, 28%);
     --color2:hsl(0, 0%, 90%);
+    --colorb2:#262e69;
     --box-shadow:0 0 1em hsla(0, 0%, 50%, .4);
     --transition: 150ms ease-in-out;
 }
@@ -72,7 +73,6 @@ header img{
 
 .myNav,
 footer{
-    background-color: #333;
     padding: 0.75em 1.5em;
     width: 100%;
     font-weight: 600;
@@ -114,6 +114,7 @@ footer{
     flex-direction: column;
     justify-content: flex-start;
     width: fit-content;
+    width:-moz-fit-content;
 }
 
 main{

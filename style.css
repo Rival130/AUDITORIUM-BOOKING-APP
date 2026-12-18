@@ -1,6 +1,9 @@
 :root{
     --color1:hsl(243, 58%, 28%);
     --color2:hsl(0, 0%, 90%);
+    --colorb:#d8d9e4;
+    --colorb2:#262e69;
+    --colorc:#d0dfd6;
     --box-shadow:0 0 1em hsla(0, 0%, 50%, .4);
     --transition: 150ms ease-in-out;
 }
@@ -50,6 +53,9 @@ body{
     font-family: "roboto";
     font-size: 90%;
 }
+body.login{
+    background-color: var(--colorb);
+}
 a{
     text-decoration: none;
     color: initial;
@@ -89,6 +95,9 @@ input{
 input:hover{
     cursor: pointer;
 }
+input:active{
+    border: none;
+}
 form{
     display: flex;
     flex-direction: column;
@@ -102,8 +111,8 @@ button{
     font-family: inherit;
     padding: .5em 1em;
     color: white;
-    background: black;
-    border-radius: .5em;
+    background: var(--colorb2);
+    border-radius: .1em;
     /* letter-spacing: .1em; */
 }
 button a{
@@ -129,9 +138,22 @@ table{
 footer.footer{
     text-align: center;
     min-height: fit-content;
+    min-height: -moz-fit-content;
     padding: 10px 0;
     border-top: 1px solid #333;
     border-bottom: 1px solid #333;
+}
+
+.header-dashboard{
+    display: flex;
+    flex-direction: row;
+
+}
+.header-dashboard img{
+    height: 50px;
+}
+.dash-title{
+    font-size: 20px;
 }
 
 /* Class Selectors */
@@ -139,8 +161,9 @@ footer.footer{
     .contacts{
         width: 100%;
         min-height: fit-content;
+        min-height: -moz-fit-content;
         /* border-bottom: 1px solid #333; */
-        background-color: #333;
+        background-color: var(--colorb2);
         display: flex;
         align-items: center;
         justify-content: flex-end;
@@ -163,21 +186,22 @@ footer.footer{
     .navbar{
         display: flex;
         height: fit-content;
-        justify-content: space-between;
+        align-items: center;
         border-bottom: 1px solid #333;
         position: sticky;
+        padding: 1rem;
     }
 
         /* Logo */
         .logo{
             padding: 4px 10px;
+            width: 100%;
             display: flex;
             align-items: center;
-            width: 50%;
+            justify-content: space-between;
         }
         .logo h2{
             font-size: 16px;
-            font-family: 'celtg';
         }
         .logo img{
             max-height: 75px;
@@ -201,7 +225,7 @@ footer.footer{
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 100%;
+            width: 70%;
             position: absolute;
             z-index: 1;
             background-color: white;
@@ -246,7 +270,7 @@ footer.footer{
             /* Dropdown */
             .dropdown,
             .dropdown li{
-                background-color: var(--color2);
+                background-color: var(--colorb2);
             }
             .dropdown a{
                 padding-left: 35px;
@@ -262,9 +286,10 @@ footer.footer{
 
     /* Section with the class of Header */
     .header{
-        min-height: 32rem;
-        background-image: url(img/motael3.png);
+        min-height: 10rem;
+        background-image: url(img/auditorium.jpg);
         background-size: cover;
+        background-position: center;
         color: rgb(238, 238, 238);
         display: flex;
         justify-content:center;
@@ -278,7 +303,6 @@ footer.footer{
     }
     .header h1{
         /* font-family: 'papyrus'; */
-        font-family: 'celtg';
         font-size: 40px;
         line-height: 1.2;
     }
@@ -325,7 +349,9 @@ footer.footer{
         }
         .print {
             width: fit-content;
+            width: -moz-fit-content;
             height: fit-content;
+            height: -moz-fit-content;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
@@ -359,17 +385,17 @@ footer.footer{
         nav,
         footer,
         .links,
-        .ative.dropdown{
-        background: var(--color2);
+        .ative.dropdown,
+        .navbar a{
+        background: var(--colorb2);
+        color: white;
         }
 
     .form-login{
-        position: fixed;
-        inset: 0;
         margin: auto;
-        padding: 2em 1em;
-        box-shadow: var(--box-shadow);
-        width: 30rem;
+        padding: 2rem 1rem;
+        /* box-shadow: var(--box-shadow); */
+        width: 23rem;
         border-radius: .5em;
         display: flex;
         flex-direction: column;
@@ -388,8 +414,16 @@ footer.footer{
     .form-login img{
     height: 10rem;
     }
+    .form-login label{
+        margin-bottom: 1rem;
+    }
+    .form-login input{
+        background-color: var(--colorb);
+        margin-bottom: 2rem;
+    }
     
-    form[action="login.php"]{
+    form[action="login.php"],
+    form[action="signup.php"]{
         width: 90%;
         min-height: 10rem;
     }
@@ -406,7 +440,8 @@ footer.footer{
         flex-direction: column;
         /* align-items: flex-start; */
         padding: 4rem 2rem 2rem 2rem;
-        text-align: initial;
+        text-align: center;
+        gap: 1rem;
     }
 
     .container .btn{
@@ -431,7 +466,10 @@ footer.footer{
         width: 75%;
     }
     .content{
-        padding:2rem;
+        padding: 2rem;
+        display: flex;
+        justify-content: center;
+        text-align: center;
     }
     aside li{
         border-bottom: 1px dotted #333;
@@ -454,6 +492,14 @@ footer.footer{
         align-items:center;
         justify-content: center;
     }
+    .about-perfil{
+        display: flex;
+        flex-direction: column;
+        padding: 2rem;
+    }
+    .about div{
+        margin-bottom: 1rem;
+    }
 
 @media screen and (min-width:60rem){    
     body{
@@ -461,10 +507,6 @@ footer.footer{
     }
     table{
         font-size: 100%;
-    }
-    
-    .logo{
-        width: 35%;
     }
 
     .toggle-button{
@@ -474,7 +516,7 @@ footer.footer{
     .links{
         position: relative;
         justify-content: flex-end;
-        width: 65%;
+        width: 95%;
         margin: 0 15px 0 0;
         padding: 0;
         display: flex;
@@ -515,7 +557,7 @@ footer.footer{
         z-index: 997;
         opacity: 0;
         visibility: hidden;
-        min-width: 150px;
+        min-width: 230px;
         box-shadow: var(--box-shadow);
         transform: translateY(-10px);
         padding: .2em 0;
@@ -563,12 +605,16 @@ footer.footer{
     }
     .content{
         display: flex;
-        justify-content:space-between;
+        justify-content:center;
         gap: 2rem;
     }
 
     .container{
-        width: 80%;
+        width: 100%;
+    }
+
+    .form-login{
+        width: 30rem;
     }
 }
 
@@ -576,6 +622,7 @@ footer.footer{
     .print{
         border: none;
         box-shadow: none;
+        height: 40rem;
     }
     .show-true{
         display: block;
@@ -591,7 +638,160 @@ footer.footer{
     .assina i{
         opacity: 0;
     }
-    /* .padre{
-        margin: 100rem 0 0 0;
-    } */
+    .padre{
+        right: 5rem;
+        bottom: 5rem;
+    }
 }
+
+.logo-logo{
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.logo-logo img{
+    height: 47px;
+    margin: 1rem .3rem 2rem;
+}
+
+.buttons button{
+    width: 100%;
+}
+
+.signin{
+    text-align: center;
+    font-size:16px;
+}
+.signin p{
+    margin-bottom: .75rem;
+}
+.signin a{
+    text-decoration: underline;
+    color: blue;
+}
+.signin a:hover{
+    text-decoration: underline;
+    color: blue;
+}
+
+.logo-sistema{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 2rem auto 1rem;
+}
+.logo-sistema img{
+    height: 150px;
+}
+
+/* .card */
+
+.slider-wrapper{
+    margin: 0 auto .75rem;
+    max-width: 50rem;
+}
+
+.slider::-webkit-scrollbar{
+    display: none;
+}
+
+.card-content{
+    display: flex;
+    gap: 1rem;
+    padding: 1rem .5rem;
+    background-color: rgb(204, 235, 255);
+    border-radius: .5rem;
+    text-align: justify;
+}
+
+.card-content img{
+    height: 6.5rem;
+    border-radius: .75rem;
+}
+
+.card-content h4{
+    margin-bottom: .2rem;
+}
+
+.desc{
+    font-size: 14px;
+}
+
+.floating-button{
+    display: flex;
+    justify-content:flex-end;
+    padding: 0 1rem 0 0;
+    margin-top: -1rem;
+}
+
+.floating-button a,
+.booking-button a{
+    text-decoration: none;
+    color: white;
+}
+
+.booking-button{
+    display: flex;
+    justify-content:center;
+    padding: 0 1rem 0 0;
+}
+
+/* slider */
+.slider-wrapper{
+    position: relative;
+}
+
+.slider{
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 1rem;
+    scroll-behavior: smooth;
+}
+
+.slider div{
+    flex: 1 0 75%;
+}
+
+.slider-nav{
+    display: flex;
+    column-gap: 1rem;
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.grid{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 2rem;
+    width: 75rem;
+    margin: 0 auto;
+}
+
+.footer a{
+    text-decoration: none;
+    color: white;
+}
+
+@media (max-width: 1000px) {
+    .grid {
+        grid-template-columns: 1fr; /* Stacks content on smaller screens */
+        width: 30rem;
+    }
+}
+
+/* .slider-nav a{
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background-color: var(--color1);
+    opacity: 0.5;
+    transition: opacity ease 250ms;
+}
+.silder-nav a:hover{
+    opacity: 1;
+} */

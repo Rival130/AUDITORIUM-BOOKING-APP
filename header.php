@@ -1,39 +1,17 @@
 <?php include 'koneksaun.php'; ?>
 
 <header>
-    <div class="contacts">
-        <a href="admin/index.php">
-            Log In
-        </a>
-        <img src="images/admin2.png" alt="admin">
-    </div>
+    <!-- <div class="contacts">
+        <a href="admin/index.php">Log In</a>
+    </div> -->
 
     <nav class="navbar">
         <div class="logo">
-            <img src="img/logo.png" alt="foto">
-            <h2>Paroquia St. Antonio Motael</h2>
-        </div>
-
-        <a class="toggle-button">
-            <img src="img/toggle-button.png" alt="png">
-        </a>
-
-        <div class="links">
-            <ul class="links-order">
-                <li class="active"><a href="index.php" class="main-links">Varanda</a></li>
-                <li class="active">
-                    <a href="#" class="main-links accordion">Administrasaun<img src="img/drop.png" alt="icon"></a>
-                    <ul class="dropdown">
-                        <li><a href="kartorio.php">Kartoriu</a></li>
-                        <!-- <li><a href="">Sakristia</a></li>
-                        <li><a href="">Katekeze</a></li> -->
-                    </ul>
-                </li>
-                <li class="active"><a href="orario.php" class="main-links">Orariu Misa</a></li>
-                <li class="active">
-                    <a href="perfil.php" class="main-links">Perfil</a>
-                </li>
-            </ul>
+            <!-- <img src="img/logobooking.png" alt="foto"> -->
+             <div class="links">
+                <a href="index.php">Home</a>
+             </div>
+            <a href="admin/index.php">Log In</a>
         </div>
     </nav>
 </header>

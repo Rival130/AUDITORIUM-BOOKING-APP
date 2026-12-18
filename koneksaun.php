@@ -1,9 +1,9 @@
 <?php
 $server = 'localhost';
-$user = 'root';
+$username = 'root';
 $password = '';
-$database = 'igrej';
-$konek = mysqli_connect($server, $user, $password, $database);
+$database = 'auditorium';
+$konek = mysqli_connect($server, $username, $password, $database);
 if ($konek) {
     echo "";
 } else {

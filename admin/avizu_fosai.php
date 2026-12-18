@@ -18,7 +18,7 @@
 		}
 
 		th {
-			background-color: #4CAF50;
+			background-color: #262e69;
 			color: white;
 		}
 
@@ -37,9 +37,9 @@
 		}
 
 		.pagination li.active {
-			background-color: #4CAF50;
+			background-color: #262e69;
 			color: white;
-			border: 0px solid #4CAF50;
+			border: 0px solid #262e69;
 		}
 
 		.pagination li:hover:not(.active) {
@@ -50,15 +50,18 @@
 
 <section class="statistics">
 	<div class="card-body">
-		<h3>DAFTAR NEWS</h3>
+		<h3>LISTA EVENTU</h3>
 		<div class="table-responsive">
 			<table class="table">
 				<tr>
 					<th>NO</th>
-					<th>TITULU</th>
-					<th>DATA</th>
-					<th>LORON</th>
-					<th>USER</th>
+					<th>TITLE</th>
+					<th>ORGANIZER</th>
+					<th>PHONE NUMBER</th>
+					<th>DATE</th>
+					<th>START</th>
+					<th>END</th>
+					<th>DESCRIPTION</th>
 					<th>STATUS</th>
 					<th colspan="2">ASAUN</th>
 				</tr>
@@ -73,20 +76,32 @@
 				$limit_start = ($page - 1) * $limit;
 
 				// Buat query untuk menampilkan data siswa sesuai limit yang ditentukan
-				$sql = mysqli_query($konek, "SELECT * FROM tbla_avizu LIMIT " . $limit_start . "," . $limit);
+				$sql = mysqli_query($konek, "SELECT * FROM book LIMIT " . $limit_start . "," . $limit);
 
 				$no = $limit_start + 1; // Untuk penomoran tabel
 				while ($data = mysqli_fetch_array($sql)) { // Ambil semua data dari hasil eksekusi $sql
 				?>
 					<tr>
 						<td> <?php echo $no; ?></td>
-						<td> <?php echo $data['titulu_avizu']; ?></td>
-						<td> <?php echo $data['data_publika']; ?></td>
-						<td> <?php echo $data['loron']; ?></td>
-						<td> <?php echo $data['user']; ?></td>
-						<td> <?php echo $data['status']; ?></td>
-						<td> <a href="avizu_edit.php?id=<?php echo base64_encode($data['id_avizu']); ?>">EDIT</a></td>
-						<td> <a href="avizu_apga.php?id=<?php echo $data['id_avizu']; ?> ">DELETE</a></td>
+						<td> <?php echo $data['title']; ?></td>
+						<td> <?php echo $data['responsavel']; ?></td>
+						<td> <?php echo $data['phone_nu']; ?></td>
+						<td> <?php echo $data['date']; ?></td>
+						<td> <?php echo $data['start']; ?></td>
+						<td> <?php echo $data['end']; ?></td>
+						<td> <?php echo $data['desk']; ?></td>
+						<td><?php
+    $status = $data['status'];
+    if ($status === 'accept') {
+        echo 'Confirmed';
+    } elseif ($status === 'not_accept') {
+        echo 'Unconfirmed';
+    } else {
+        echo 'Unknown'; // Handle other possible values if needed
+    }
+?></td>
+						<td> <a href="avizu_edit.php?id=<?php echo base64_encode($data['id_event']); ?>">EDIT</a></td>
+						<td> <a href="avizu_apga.php?id=<?php echo $data['id_event']; ?> ">DELETE</a></td>
 					</tr>
 				<?php
 					$no++; // Tambah 1 setiap kali looping
@@ -116,7 +131,7 @@
 
 		<?php
 		// Buat query untuk menghitung semua jumlah data
-		$sql2 = mysqli_query($konek, "SELECT COUNT(*) AS TOTAL FROM tbla_avizu");
+		$sql2 = mysqli_query($konek, "SELECT COUNT(*) AS TOTAL FROM book");
 		$get_jumlah = mysqli_fetch_array($sql2);
 
 		$jumlah_page = ceil($get_jumlah['TOTAL'] / $limit); // Hitung jumlah halamannya

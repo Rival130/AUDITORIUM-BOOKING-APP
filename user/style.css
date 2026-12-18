@@ -1,0 +1,275 @@
+:root{
+    --color1:#273974;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button{
+    border: none;
+    padding: .65rem;
+    border-radius: 1rem;
+    background-color:var(--color1);
+    color: white;
+    cursor: pointer;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 48rem;
+    margin: auto;
+    padding: 2rem 1rem 1.5rem;
+}
+
+.book-h3{
+    padding: .3rem 0;
+}
+
+.profile-h3{
+    padding: 2rem 0 0;
+}
+
+.book-h3,
+.profile-h3{
+    text-align: center;
+}
+
+.history{
+    padding: 1rem 1rem 0;
+    text-align: justify;
+    justify-content: center;
+}
+
+.detail{
+    margin: 1rem 1rem 0;
+    display: flex;
+    justify-content: center;
+}
+
+.detail td{
+    padding-bottom: .5rem;
+}
+
+.detail td:nth-child(3),
+.detail td:nth-child(2){
+    padding-left: 1rem;
+}
+
+.header-booking{
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.header{
+    text-align: center;
+    padding: 4rem 0;
+    background-image: url(../img/auditorium.jpg);
+    background-position: center;
+    background-size: cover;
+}
+
+.header-booking img{
+    width: auto;
+    height: 100px;
+}
+
+.header h3{
+    color: white;
+    text-shadow: 0 0 7px black;
+}
+
+.head-nav{
+    color: white;
+    background-color: var(--color1);
+    padding: .5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logosira{
+    display: flex;
+    gap: .5rem;
+}
+
+.logosira img{
+    height: 30px;
+}
+
+.main,
+.container{
+    padding: 1rem 2rem;
+}
+
+.main{
+    margin-bottom: 1.75rem;
+}
+
+.card,
+.slider-wrapper{
+    margin: 0 auto .75rem;
+    max-width: 50rem;
+}
+
+.slider::-webkit-scrollbar{
+    display: none;
+}
+
+.card-content{
+    display: flex;
+    gap: 1rem;
+    padding: 1rem .5rem;
+    background-color: rgb(204, 235, 255);
+    border-radius: .5rem;
+    text-align: justify;
+}
+
+.card-content img{
+    height: 6.5rem;
+    border-radius: .75rem;
+}
+
+.card-content h4{
+    margin-bottom: .2rem;
+}
+
+.desc{
+    font-size: 14px;
+}
+
+.floating-button{
+    display: flex;
+    justify-content:flex-end;
+    padding: 0 1rem 0 0;
+    margin-top: -1rem;
+}
+
+.floating-button a,
+.booking-button a{
+    text-decoration: none;
+    color: white;
+}
+
+.booking-button{
+    display: flex;
+    justify-content:center;
+    padding: 0 1rem 0 0;
+}
+
+/* slider */
+.slider-wrapper{
+    position: relative;
+}
+
+.slider{
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 1rem;
+    scroll-behavior: smooth;
+}
+
+.slider div{
+    flex: 1 0 100%;
+}
+
+.slider-nav{
+    display: flex;
+    column-gap: 1rem;
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+/* .slider-nav a{
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background-color: var(--color1);
+    opacity: 0.5;
+    transition: opacity ease 250ms;
+}
+.silder-nav a:hover{
+    opacity: 1;
+} */
+
+/* footer */
+.footer{
+    position: fixed;
+    bottom: 0;
+    z-index: 1;
+    padding-block: .75rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    background-color: var(--color1);
+}
+
+.footer a{
+    text-decoration: none;
+    color: white;
+}
+
+
+form[action="booking.php"] button,
+.profile button {
+    width: 100%;
+    border-radius: 0;
+}
+
+
+form[action="booking.php"] input,
+.profile input{
+    margin-bottom: 2rem;
+    border: none;
+    border-bottom: 1px solid #333;
+    width: 100%;
+}
+
+form[action="booking.php"],
+.profile{
+    width: 90%;
+}
+
+.buttons{
+    margin-top: 2.4rem;
+    width: 100%;
+}
+
+.buttons a{
+    text-decoration: none;
+    color: white;
+}
+
+.back{
+    text-align: center;
+}
+
+@media screen and (min-width:60rem){
+    .book-h3,
+    .profile-h3{
+        text-align: center;
+    }
+    form{
+        width: 30rem;
+    }
+}
+
+::placeholder{
+    font-size: 14px;
+}
+
+.head-nav.links a{
+    text-decoration: none;
+}

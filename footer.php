@@ -1,3 +1,3 @@
 <footer class="footer show-false">
-	<p>© Copyright 2022 Paroquia St. Antonio de Padua, Motael</p>
+	<marquee  direction="left">© Copyright 2024, Departamento Engenharia Informatica</marquee>
 </footer>
