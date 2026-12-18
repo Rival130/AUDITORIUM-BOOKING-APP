@@ -1,61 +1,68 @@
 <?php
 include 'header.php'; ?>
 
-<section class="statistics">
-  <div class="admin-card form-card">
-    <h3>Publika Avizu</h3>
-    <form method="POST" enctype="multipart/form-data">
+<div class="container-fluid px-0" style="max-width: 1200px;">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-9 col-xl-8">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4 p-md-5">
+          <h1 class="h4 fw-bold border-bottom pb-3 mb-4">Publika Avizu</h1>
 
-      <div class="form-group">
-        <label class="form-control-label">LORON</label>
-        <select name="txtloron">
-          <option>---</option>
-          <option>SEGUNDA - FEIRA</option>
-          <option>TERCA - FEIRA</option>
-          <option>QUARTA - FEIRA</option>
-          <option>QUINTA - FEIRA</option>
-          <option>SEXTA - FEIRA</option>
-          <option>SABADO</option>
-          <option>DOMINGO</option>
-        </select>
-      </div>
+          <form method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">LORON</label>
+              <select name="txtloron" class="form-select">
+                <option>---</option>
+                <option>SEGUNDA - FEIRA</option>
+                <option>TERCA - FEIRA</option>
+                <option>QUARTA - FEIRA</option>
+                <option>QUINTA - FEIRA</option>
+                <option>SEXTA - FEIRA</option>
+                <option>SABADO</option>
+                <option>DOMINGO</option>
+              </select>
+            </div>
 
-      <div class="form-group">
-        <label class="form-control-label">TITULU AVIZU</label>
-        <input type="text" name="txttitulu" class="form-control is-valid" placeholder="Titulu Avizu / Artikel">
-      </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">TITULU AVIZU</label>
+              <input type="text" name="txttitulu" class="form-control" placeholder="Titulu Avizu / Artikel">
+            </div>
 
-      <div class="form-group">
-        <label class="form-control-label">DESKRISAUN AVIZU</label>
-        <textarea class="ckeditor" id="ckedtor" name="txtdeskrisaun"></textarea>
-      </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">DESKRISAUN AVIZU</label>
+              <textarea class="form-control ckeditor" id="ckedtor" name="txtdeskrisaun" rows="4"></textarea>
+            </div>
 
-      <div class="form-group">
-        <label class="form-control-label">DATA PUBLIKA</label>
-        <input type="date" name="txtdata" class="form-control is-valid">
-      </div>
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-sm-6">
+                <label class="form-label fw-semibold small">DATA PUBLIKA</label>
+                <input type="date" name="txtdata" class="form-control">
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label fw-semibold small">Naran Husi Editor</label>
+                <select name="txtuser" class="form-select">
+                  <option>---</option>
+                  <option>Alvario Soares</option>
+                  <option>Martinho Soares Locatelli</option>
+                </select>
+              </div>
+            </div>
 
-      <div class="form-group">
-        <label class="form-control-label">Naran Husi Editor</label>
-        <select name="txtuser">
-          <option>---</option>
-          <option>Alvario Soares</option>
-          <option>Martinho Soares Locatelli</option>
-        </select>
-      </div>
+            <div class="mb-4">
+              <label class="form-label fw-semibold small">STATUS</label>
+              <input type="text" name="txtstatus" class="form-control" placeholder="Status Avizu">
+            </div>
 
-      <div class="form-group">
-        <label class="form-control-label">STATUS</label>
-        <input type="text" name="txtstatus" class="form-control is-valid" placeholder="Status Avizu">
+            <div class="d-flex flex-wrap gap-2">
+              <input type="submit" name="btnsimpan" class="btn btn-primary px-4 fw-semibold" value="PUBLIKA AVIZU">
+              <a href="user_fosai.php" class="btn btn-outline-secondary px-4 fw-semibold">Cancel</a>
+            </div>
+          </form>
+        </div>
       </div>
-
-      <div class="form-actions">
-        <input type="submit" name="btnsimpan" class="btn btn-primary" value="PUBLIKA AVIZU">
-        <a href="user_fosai.php" class="btn btn-secondary">Cancel</a>
-      </div>
-    </form>
+    </div>
   </div>
-</section>
+</div>
 
 <?php
 if (isset($_POST["btnsimpan"])) {

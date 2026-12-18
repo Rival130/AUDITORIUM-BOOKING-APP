@@ -1,46 +1,38 @@
-<nav class="head-nav" aria-label="User navigation">
-    <div class="head-nav-inner">
-        <a href="home.php" class="nav-brand-group">
-            <div class="logosira">
-                <img src="../img/fect.png" alt="FECT">
-                <img src="../img/logofect.png" alt="FECT Logo">
+<?php $current_user_page = basename($_SERVER['PHP_SELF']); ?>
+<header class="sticky-top">
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary shadow-sm" aria-label="User navigation">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="home.php">
+                <span class="d-flex align-items-center gap-1 bg-white rounded p-1">
+                    <img src="../img/fect.png" alt="FECT" height="24">
+                    <img src="../img/logofect.png" alt="FECT Logo" height="24">
+                </span>
+                <span class="fs-6">AUDITORIUM BOOKING</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#userNavbar" aria-controls="userNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="userNavbar">
+                <ul class="navbar-nav ms-auto align-items-md-center gap-1 gap-md-2 pt-2 pt-md-0">
+                    <li class="nav-item">
+                        <a class="nav-link <?php echo ($current_user_page === 'home.php') ? 'active fw-semibold' : ''; ?>" href="home.php">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?php echo ($current_user_page === 'booking-page.php') ? 'active fw-semibold' : ''; ?>" href="booking-page.php">Book Now</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?php echo ($current_user_page === 'detail-page.php') ? 'active fw-semibold' : ''; ?>" href="detail-page.php">Details</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?php echo ($current_user_page === 'profile-page.php') ? 'active fw-semibold' : ''; ?>" href="profile-page.php">Profile</a>
+                    </li>
+                    <li class="nav-item ms-md-2">
+                        <a class="btn btn-outline-light btn-sm fw-semibold px-3 py-1 w-100" href="logout.php">Log Out</a>
+                    </li>
+                </ul>
             </div>
-            <h4>AUDITORIUM BOOKING</h4>
-        </a>
-
-        <button type="button" class="user-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-        </button>
-
-        <div class="links" id="userNavLinks">
-            <a href="home.php">Home</a>
-            <a href="booking-page.php">Book Now</a>
-            <a href="detail-page.php">Details</a>
-            <a href="profile-page.php">Profile</a>
-            <a href="logout.php" class="logout-link">Log Out</a>
         </div>
-    </div>
-</nav>
-<script>
-(function() {
-    var btn = document.querySelector('.user-nav-toggle');
-    var links = document.getElementById('userNavLinks');
-    if (btn && links) {
-        btn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            var open = links.classList.toggle('active');
-            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-        document.addEventListener('click', function(e) {
-            if (links.classList.contains('active') && !links.contains(e.target) && !btn.contains(e.target)) {
-                links.classList.remove('active');
-                btn.setAttribute('aria-expanded', 'false');
-            }
-        });
-    }
-})();
-</script>
+    </nav>
+</header>

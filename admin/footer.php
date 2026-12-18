@@ -1,39 +1,13 @@
     </main>
   </div>
 
-  <footer class="footer show-false">
-    <p>&copy; 2024 - Department of <a href="https://layanancoding.com">Informatics Engineering</a></p>
+  <footer class="bg-primary text-white-50 text-center py-3 mt-auto small">
+    <div class="container">
+      <p class="mb-0">&copy; 2024 - Department of <a href="https://layanancoding.com" class="text-white fw-semibold text-decoration-underline">Informatics Engineering</a></p>
+    </div>
   </footer>
 
-  <script>
-    (function() {
-      var toggle = document.getElementById('adminSidebarToggle');
-      var sidebar = document.getElementById('adminSidebar');
-      var backdrop = document.getElementById('sidebarBackdrop');
-
-      function setOpen(open) {
-        if (!sidebar || !backdrop || !toggle) return;
-        sidebar.classList.toggle('active', open);
-        backdrop.classList.toggle('active', open);
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-
-      if (toggle && sidebar && backdrop) {
-        toggle.addEventListener('click', function() {
-          setOpen(!sidebar.classList.contains('active'));
-        });
-        backdrop.addEventListener('click', function() {
-          setOpen(false);
-        });
-        document.addEventListener('keydown', function(e) {
-          if (e.key === 'Escape' && sidebar.classList.contains('active')) {
-            setOpen(false);
-          }
-        });
-      }
-    })();
-  </script>
-
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="ckeditor/ckeditor.js"></script>
   <script type="text/javascript">
     if (document.getElementById('alamat')) {

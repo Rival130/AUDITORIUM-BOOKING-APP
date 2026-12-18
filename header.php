@@ -1,25 +1,27 @@
 <?php include 'koneksaun.php'; ?>
 
-<header class="site-header">
-    <nav class="navbar" aria-label="Main navigation">
-        <a href="index.php" class="brand">
-            <img src="img/logobooking.png" alt="FECT Auditorium Logo">
-            <span>FECT Auditorium</span>
-        </a>
+<header class="sticky-top">
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary shadow-sm" aria-label="Main navigation">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.php">
+                <img src="img/logobooking.png" alt="FECT Auditorium Logo" height="36" class="bg-white rounded p-1">
+                <span>FECT Auditorium</span>
+            </a>
 
-        <button type="button" class="toggle-button" aria-label="Toggle navigation menu" aria-expanded="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-        </button>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-        <div class="links">
-            <ul>
-                <li><a href="index.php" class="nav-active">Home</a></li>
-                <li><a href="admin/index.php" class="nav-cta">Log In</a></li>
-            </ul>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-md-center gap-2 pt-2 pt-md-0">
+                    <li class="nav-item">
+                        <a class="nav-link active fw-medium" aria-current="page" href="index.php">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-light btn-sm fw-semibold px-3 py-2 text-primary w-100" href="admin/index.php">Log In</a>
+                    </li>
+                </ul>
+            </div>
         </div>
     </nav>
 </header>

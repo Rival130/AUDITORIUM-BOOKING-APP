@@ -4,61 +4,68 @@ $id = base64_decode($_GET["id"]);
 $sqlku = mysqli_query($konek, "SELECT * FROM book WHERE id_event='$id'");
 $data  = mysqli_fetch_array($sqlku);
 ?>
-<section class="statistics">
-  <div class="admin-card form-card">
-    <h3>Edit Event Booking</h3>
-    <form method="POST" enctype="multipart/form-data">
+<div class="container-fluid px-0" style="max-width: 1200px;">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-9 col-xl-8">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4 p-md-5">
+          <h1 class="h4 fw-bold border-bottom pb-3 mb-4">Edit Event Booking</h1>
 
-      <div class="form-group">
-        <label for="txttitle" class="form-control-label">TITLE</label>
-        <input id="txttitle" type="text" name="txttitle" value="<?php echo htmlspecialchars($data['title']); ?>">
-      </div>
-      
-      <div class="form-group">
-        <label for="txtresponsavel" class="form-control-label">ORGANIZER</label>
-        <input id="txtresponsavel" type="text" name="txtresponsavel" value="<?php echo htmlspecialchars($data['responsavel']); ?>" class="form-control is-valid" placeholder="Organizer Name">
-      </div>
+          <form method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+              <label for="txttitle" class="form-label fw-semibold small">TITLE</label>
+              <input id="txttitle" type="text" class="form-control" name="txttitle" value="<?php echo htmlspecialchars($data['title']); ?>">
+            </div>
+            
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-sm-6">
+                <label for="txtresponsavel" class="form-label fw-semibold small">ORGANIZER</label>
+                <input id="txtresponsavel" type="text" class="form-control" name="txtresponsavel" value="<?php echo htmlspecialchars($data['responsavel']); ?>" placeholder="Organizer Name">
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="txtphnumber" class="form-label fw-semibold small">PHONE NUMBER</label>
+                <input id="txtphnumber" type="text" class="form-control" name="txtphnumber" value="<?php echo htmlspecialchars($data['phone_nu']); ?>" placeholder="Phone Number">
+              </div>
+            </div>
 
-      <div class="form-group">
-        <label for="txtphnumber" class="form-control-label">PHONE NUMBER</label>
-        <input id="txtphnumber" type="text" name="txtphnumber" value="<?php echo htmlspecialchars($data['phone_nu']); ?>" class="form-control is-valid" placeholder="Phone Number">
-      </div>
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-sm-4">
+                <label for="txtdata" class="form-label fw-semibold small">DATE</label>
+                <input id="txtdata" type="date" class="form-control" name="txtdata" value="<?php echo htmlspecialchars($data['date']); ?>">
+              </div>
+              <div class="col-12 col-sm-4">
+                <label for="txtstart" class="form-label fw-semibold small">START</label>
+                <input id="txtstart" type="time" class="form-control" name="txtstart" value="<?php echo htmlspecialchars($data['start']); ?>">
+              </div>
+              <div class="col-12 col-sm-4">
+                <label for="txtend" class="form-label fw-semibold small">END</label>
+                <input id="txtend" type="time" class="form-control" name="txtend" value="<?php echo htmlspecialchars($data['end']); ?>">
+              </div>
+            </div>
 
-      <div class="form-group">
-        <label for="txtdata" class="form-control-label">DATE</label>
-        <input id="txtdata" type="date" name="txtdata" value="<?php echo htmlspecialchars($data['date']); ?>" class="form-control is-valid">
-      </div>
+            <div class="mb-3">
+              <label for="alamat" class="form-label fw-semibold small">DESCRIPTION</label>
+              <textarea class="form-control" id="alamat" rows="4" placeholder="deskrisaun" name="txtdeskrisaun" required><?php echo htmlspecialchars($data['desk']); ?></textarea>
+            </div>
 
-      <div class="form-group">
-        <label for="txtstart" class="form-control-label">START</label>
-        <input id="txtstart" type="time" name="txtstart" value="<?php echo htmlspecialchars($data['start']); ?>" class="form-control is-valid">
-      </div>
+            <div class="mb-4">
+              <label for="txtstatus" class="form-label fw-semibold small">STATUS</label>
+              <select id="txtstatus" class="form-select" name="txtstatus">
+                <option value="accept" <?php echo ($data['status'] === 'accept') ? 'selected' : ''; ?>>Confirmed</option>
+                <option value="not_accept" <?php echo ($data['status'] === 'not_accept') ? 'selected' : ''; ?>>Unconfirmed</option>
+              </select>
+            </div>
 
-      <div class="form-group">
-        <label for="txtend" class="form-control-label">END</label>
-        <input id="txtend" type="time" name="txtend" value="<?php echo htmlspecialchars($data['end']); ?>" class="form-control is-valid">
+            <div class="d-flex flex-wrap gap-2">
+              <input type="submit" name="btnedit" class="btn btn-primary px-4 fw-semibold" value="UPDATE">
+              <a href="avizu_fosai.php" class="btn btn-outline-secondary px-4 fw-semibold">Cancel</a>
+            </div>
+          </form>
+        </div>
       </div>
-
-      <div class="form-group">
-        <label for="alamat" class="form-control-label">DESCRIPTION</label>
-        <textarea class="form-control" id="alamat" placeholder="deskrisaun" name="txtdeskrisaun" required><?php echo htmlspecialchars($data['desk']); ?></textarea>
-      </div>
-
-      <div class="form-group">
-        <label for="txtstatus" class="form-control-label">STATUS</label>
-        <select id="txtstatus" name="txtstatus">
-          <option value="accept" <?php echo ($data['status'] === 'accept') ? 'selected' : ''; ?>>Confirmed</option>
-          <option value="not_accept" <?php echo ($data['status'] === 'not_accept') ? 'selected' : ''; ?>>Unconfirmed</option>
-        </select>
-      </div>
-
-      <div class="form-actions">
-        <input type="submit" name="btnedit" class="btn btn-primary" value="UPDATE">
-        <a href="avizu_fosai.php" class="btn btn-secondary">Cancel</a>
-      </div>
-    </form>
+    </div>
   </div>
-</section>
+</div>
 
 <?php
 if (isset($_POST["btnedit"])) {

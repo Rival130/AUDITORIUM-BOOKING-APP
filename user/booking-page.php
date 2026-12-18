@@ -4,76 +4,80 @@ require '../koneksaun.php';
 include 'head.php';
 ?>
 
-<body>
+<body class="d-flex flex-column min-vh-100">
 <?php
 include 'navbar.php';
 ?>
 
-<main class="page-body">
-    <section class="main">
-        <div class="content-card">
-            <div class="header-booking">
-                <img src="../img/logobooking.png" alt="Auditorium Booking Logo">
-            </div>
+<main class="flex-grow-1 py-4 py-md-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-10 col-lg-8 col-xl-7">
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4 p-md-5">
+                        <div class="text-center mb-4">
+                            <img src="../img/logobooking.png" alt="Auditorium Booking Logo" height="72" class="mb-3">
+                            <h1 class="h4 fw-bold mb-1">Book Your Event</h1>
+                            <p class="text-body-secondary small mb-0">Fill out the event details below to request an auditorium reservation.</p>
+                        </div>
 
-            <h3 class="book-h3">Book Your Event</h3>
-            <p class="section-sub">Fill out the event details below to request an auditorium reservation.</p>
+                        <form action="booking.php" method="POST">
+                            <div class="mb-3">
+                                <label for="title" class="form-label fw-semibold small">Event Title</label>
+                                <input id="title" type="text" class="form-control" name="txttitle" required data-msg="Please enter the event title" placeholder="e.g. Engineering Seminar">
+                            </div>
 
-            <form action="booking.php" method="POST" class="booking-form">
-                <div class="field-group">
-                    <label for="title">Event Title</label>
-                    <input id="title" type="text" name="txttitle" required data-msg="Please enter the event title" placeholder="e.g. Engineering Seminar">
-                </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-12 col-sm-6">
+                                    <label for="resp" class="form-label fw-semibold small">Organizer Name</label>
+                                    <input id="resp" type="text" class="form-control" name="txtresp" required data-msg="Please enter the organizer" placeholder="Full Name">
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label for="phnumber" class="form-label fw-semibold small">Phone Number</label>
+                                    <input id="phnumber" type="text" class="form-control" name="txtphnumber" required data-msg="Please enter your Phone Number" placeholder="Phone Number">
+                                </div>
+                            </div>
 
-                <div class="form-row-2">
-                    <div class="field-group">
-                        <label for="resp">Organizer Name</label>
-                        <input id="resp" type="text" name="txtresp" required data-msg="Please enter the organizer" placeholder="Full Name">
+                            <div class="mb-3">
+                                <label for="date" class="form-label fw-semibold small">Event Date</label>
+                                <input id="date" type="date" class="form-control" name="date" required data-msg="Please enter the date">
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-12 col-sm-6">
+                                    <label for="start" class="form-label fw-semibold small">Start Time</label>
+                                    <input id="start" type="time" class="form-control" name="start" required data-msg="Please enter the starting time">
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label for="end" class="form-label fw-semibold small">End Time</label>
+                                    <input id="end" type="time" class="form-control" name="end" required data-msg="Please enter the ending time">
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="desc" class="form-label fw-semibold small">Description</label>
+                                <input id="desc" type="text" class="form-control" name="txtdesc" required data-msg="Please enter the description" placeholder="Brief description of the event">
+                            </div>
+
+                            <button type="submit" name="btnbook" class="btn btn-primary w-100 py-2 fw-semibold">Book Now</button>
+                        </form>
+
+                        <div class="text-center mt-3">
+                            <a href="home.php" class="btn btn-link text-decoration-none text-body-secondary fw-semibold">Fila</a>
+                        </div>
                     </div>
-
-                    <div class="field-group">
-                        <label for="phnumber">Phone Number</label>
-                        <input id="phnumber" type="text" name="txtphnumber" required data-msg="Please enter your Phone Number" placeholder="Phone Number">
-                    </div>
                 </div>
-
-                <div class="field-group">
-                    <label for="date">Event Date</label>
-                    <input id="date" type="date" name="date" required data-msg="Please enter the date">
-                </div>
-
-                <div class="form-row-2">
-                    <div class="field-group">
-                        <label for="start">Start Time</label>
-                        <input id="start" type="time" name="start" required data-msg="Please enter the starting time">
-                    </div>
-
-                    <div class="field-group">
-                        <label for="end">End Time</label>
-                        <input id="end" type="time" name="end" required data-msg="Please enter the ending time">
-                    </div>
-                </div>
-
-                <div class="field-group">
-                    <label for="desc">Description</label>
-                    <input id="desc" type="text" name="txtdesc" required data-msg="Please enter the description" placeholder="Brief description of the event">
-                </div>
-
-                <div class="buttons">
-                    <button type="submit" name="btnbook">Book Now</button>
-                </div>
-            </form>
-
-            <div class="back">
-                <a href="home.php">Fila</a>
             </div>
         </div>
-    </section>
+    </div>
 </main>
 
-<footer class="footer">
-    <p>&copy; 2024 FECT Auditorium Booking &bull; <a href="logout.php">Log Out</a></p>
+<footer class="bg-primary text-white-50 text-center py-3 mt-auto small">
+    <div class="container">
+        <p class="mb-0">&copy; 2024 FECT Auditorium Booking &bull; <a href="logout.php" class="text-white fw-semibold text-decoration-none">Log Out</a></p>
+    </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

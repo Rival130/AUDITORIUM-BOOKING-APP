@@ -12,81 +12,61 @@ $current_page = basename($_SERVER['PHP_SELF']);
   <meta name="description" content="">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="all,follow">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<body class="d-flex flex-column min-vh-100">
 
-  <header class="admin-topbar">
-    <div class="topbar-left">
-      <button type="button" class="sidebar-toggle" id="adminSidebarToggle" aria-label="Toggle sidebar menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
+  <header class="sticky-top">
+    <nav class="navbar navbar-dark bg-primary shadow-sm" aria-label="Admin top navigation">
+      <div class="container-fluid px-3 px-md-4">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-light btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-label="Toggle sidebar menu">
+            <span class="navbar-toggler-icon" style="width: 1.15em; height: 1.15em;"></span>
+          </button>
 
-      <a href="master.php" class="header-dashboard">
-        <img src="../img/logobooking.png" alt="logo">
-        <h2 class="dash-title">Admin Dashboard</h2>
-      </a>
-    </div>
+          <a href="master.php" class="navbar-brand d-flex align-items-center gap-2 fw-bold mb-0">
+            <img src="../img/logobooking.png" alt="logo" height="32" class="bg-white rounded p-1">
+            <span class="fs-6">Admin Dashboard</span>
+          </a>
+        </div>
 
-    <a href="logout.php" class="topbar-logout">Log Out</a>
+        <a href="logout.php" class="btn btn-outline-light btn-sm fw-semibold px-3">Log Out</a>
+      </div>
+    </nav>
   </header>
 
-  <div class="admin-shell">
-    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-
-    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin sidebar navigation">
-      <div>
-        <div class="sidebar-section-label">Navigation</div>
-        <ul class="sidebar-nav">
-          <li>
-            <a href="master.php" class="sidebar-link <?php echo ($current_page === 'master.php') ? 'is-active' : ''; ?>">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                <polyline points="9 22 9 12 15 12 15 22"></polyline>
-              </svg>
-              <span>Home</span>
+  <div class="d-flex flex-grow-1">
+    <aside class="offcanvas-lg offcanvas-start bg-white border-end admin-sidebar" tabindex="-1" id="adminSidebar" aria-labelledby="adminSidebarLabel">
+      <div class="offcanvas-header border-bottom d-lg-none">
+        <h5 class="offcanvas-title fw-bold" id="adminSidebarLabel">Admin Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body p-3 d-flex flex-column w-100">
+        <div class="text-uppercase text-body-secondary fw-bold mb-2 px-2" style="font-size: 0.72rem; letter-spacing: 0.06em;">Navigation</div>
+        <ul class="nav nav-pills flex-column gap-1 mb-auto">
+          <li class="nav-item">
+            <a href="master.php" class="nav-link <?php echo ($current_page === 'master.php') ? 'active' : ''; ?>">
+              Home
             </a>
           </li>
-          <li>
-            <a href="avizu_fosai.php" class="sidebar-link <?php echo ($current_page === 'avizu_fosai.php' || $current_page === 'avizu_edit.php' || $current_page === 'avizu_aum.php') ? 'is-active' : ''; ?>">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-              </svg>
-              <span>Lista Eventu</span>
+          <li class="nav-item">
+            <a href="avizu_fosai.php" class="nav-link <?php echo ($current_page === 'avizu_fosai.php' || $current_page === 'avizu_edit.php' || $current_page === 'avizu_aum.php') ? 'active' : ''; ?>">
+              Lista Eventu
             </a>
           </li>
-          <li>
-            <a href="user_fosai.php" class="sidebar-link <?php echo ($current_page === 'user_fosai.php' || $current_page === 'user_edit.php' || $current_page === 'user_aum.php') ? 'is-active' : ''; ?>">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
-              <span>Lista User</span>
+          <li class="nav-item">
+            <a href="user_fosai.php" class="nav-link <?php echo ($current_page === 'user_fosai.php' || $current_page === 'user_edit.php' || $current_page === 'user_aum.php') ? 'active' : ''; ?>">
+              Lista User
             </a>
           </li>
         </ul>
-      </div>
 
-      <div class="sidebar-footer-link">
-        <a href="logout.php" class="sidebar-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-            <polyline points="16 17 21 12 16 7"></polyline>
-            <line x1="21" y1="12" x2="9" y2="12"></line>
-          </svg>
-          <span>Log Out</span>
-        </a>
+        <div class="border-top pt-3 mt-3">
+          <a href="logout.php" class="btn btn-outline-secondary btn-sm w-100 fw-semibold">Log Out</a>
+        </div>
       </div>
     </aside>
 
-    <main class="admin-main">
+    <main class="flex-grow-1 p-3 p-md-4 min-w-0">
