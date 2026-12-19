@@ -29,6 +29,7 @@ SET time_zone = "+00:00";
 
 CREATE TABLE `book` (
   `id_event` int(11) NOT NULL,
+  `id_user` int(11) DEFAULT NULL,
   `title` varchar(500) NOT NULL,
   `responsavel` varchar(500) NOT NULL,
   `phone_nu` varchar(20) NOT NULL,
@@ -43,8 +44,8 @@ CREATE TABLE `book` (
 -- Dumping data for table `book`
 --
 
-INSERT INTO `book` (`id_event`, `title`, `responsavel`, `phone_nu`, `date`, `start`, `end`, `desk`, `status`) VALUES
-(4, 'lksvnjdcv', 'SEJD', '78901234', '2023-06-23', '03:09:00', '15:09:00', 'nsjdbnksfjdnfsjkfhbdsjkdfncksjdbf', 'not_accept');
+INSERT INTO `book` (`id_event`, `id_user`, `title`, `responsavel`, `phone_nu`, `date`, `start`, `end`, `desk`, `status`) VALUES
+(4, NULL, 'lksvnjdcv', 'SEJD', '78901234', '2023-06-23', '03:09:00', '15:09:00', 'nsjdbnksfjdnfsjkfhbdsjkdfncksjdbf', 'not_accept');
 
 -- --------------------------------------------------------
 
@@ -79,7 +80,7 @@ CREATE TABLE `user` (
   `username` varchar(5000) NOT NULL,
   `password` varchar(500) NOT NULL,
   `email` varchar(500) NOT NULL,
-  `nivel` enum('admin','normal') NOT NULL
+  `nivel` enum('admin','normal') NOT NULL DEFAULT 'normal'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
