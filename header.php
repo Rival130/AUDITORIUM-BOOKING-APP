@@ -5,7 +5,7 @@
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.php">
                 <img src="img/logobooking.png" alt="FECT Auditorium Logo" class="brand-logo bg-white p-1">
-                <span>FECT Auditorium</span>
+                <span>FECT <span class="brand-subtitle">Auditorium</span></span>
             </a>
 
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -26,7 +26,7 @@
                     </li>
                     <li class="nav-item">
                         <a class="btn btn-light rounded-pill fw-semibold px-4 text-primary w-100" href="admin/index.php">
-                            <i class="bi bi-box-arrow-in-right me-1"></i>Log In
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Sign in
                         </a>
                     </li>
                 </ul>

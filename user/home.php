@@ -8,20 +8,40 @@
         include 'navbar.php';
     ?>
     
-    <section class="hero-banner text-white text-center py-5">
+    <section class="hero-banner hero-dashboard text-white">
         <div class="container py-md-3">
-            <h1 class="h2 fw-bold mb-2">BEMVINDU MAI APLIKASAUN BOOKING AUDITORIUM FECT</h1>
-            <p class="text-white-75 mb-0 mx-auto" style="max-width: 38rem;">
-                View upcoming confirmed auditorium events or submit a new booking request.
+            <span class="badge rounded-pill hero-badge px-3 py-2 mb-3 text-uppercase fw-medium">
+                <i class="bi bi-stars me-1"></i>FECT Auditorium
+            </span>
+            <h1 class="fw-bold mb-3">Make room for your next big idea.</h1>
+            <p class="text-white-75 hero-copy mb-4">
+                Plan an event in a space built for learning, collaboration, and bringing people together.
             </p>
+            <div class="d-flex flex-wrap gap-3 hero-actions">
+                <a href="booking-page.php" class="btn btn-light btn-lg rounded-pill fw-semibold text-primary px-4 btn-hero">
+                    <i class="bi bi-calendar-plus me-2"></i>Request a booking
+                </a>
+                <a href="#upcoming-events" class="btn btn-outline-light btn-lg rounded-pill px-4 btn-hero">
+                    <i class="bi bi-calendar3 me-2"></i>View events
+                </a>
+            </div>
         </div>
     </section>
 
     <main class="flex-grow-1">
-        <section class="container py-4 py-md-5">
-            <h2 class="h4 fw-bold text-center mb-4">Upcoming Confirmed Events</h2>
+        <section id="upcoming-events" class="container py-5">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+                <div>
+                    <div class="section-kicker mb-2">On the calendar</div>
+                    <h2 class="h3 fw-bold mb-1">Upcoming events</h2>
+                    <p class="text-body-secondary mb-0">See what’s happening at the auditorium.</p>
+                </div>
+                <a href="booking-page.php" class="btn btn-primary rounded-pill px-4 fw-semibold">
+                    <i class="bi bi-plus-lg me-2"></i>New booking
+                </a>
+            </div>
 
-            <div class="user-slider mb-4">
+            <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3">
                 <?php
                     $no = 1;
                     $today = date('Y-m-d');
@@ -32,16 +52,33 @@
                             $hasEvents = true;
                 ?>
 
-                <div id="card-<?php echo $no; ?>">
-                    <article class="card h-100 border-0 shadow-sm rounded-4">
+                <div class="col" id="card-<?php echo $no; ?>">
+                    <article class="card h-100 rounded-4 event-card">
                         <div class="card-body p-4 d-flex flex-column">
-                            <span class="badge rounded-pill text-bg-primary bg-opacity-10 text-primary align-self-start mb-2 px-3 py-1">Confirmed</span>
-                            <h3 class="h5 card-title fw-bold mb-2"><?php echo htmlspecialchars($data['title']); ?></h3>
-                            <div class="small text-body-secondary mb-2">
-                                <div><strong class="text-body">Data:</strong> <?php echo htmlspecialchars($data['date']); ?></div>
-                                <div><strong class="text-body">Start at:</strong> <?php echo htmlspecialchars($data['start']); ?> &ndash; <strong class="text-body">End at:</strong> <?php echo htmlspecialchars($data['end']); ?></div>
+                            <?php $ts = strtotime($data['date']); ?>
+                            <div class="d-flex align-items-start gap-3 mb-3">
+                                <div class="date-chip" aria-hidden="true">
+                                    <div class="month"><?php echo date('M', $ts); ?></div>
+                                    <div class="day"><?php echo date('d', $ts); ?></div>
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="small fw-semibold text-success d-inline-flex align-items-center gap-2 mb-1">
+                                        <span class="status-dot"></span>Confirmed
+                                    </span>
+                                    <h3 class="h5 card-title fw-bold mb-0"><?php echo htmlspecialchars($data['title']); ?></h3>
+                                </div>
                             </div>
-                            <p class="card-text text-body-secondary small border-top pt-2 mt-auto mb-0">
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="time-pill">
+                                    <i class="bi bi-calendar3"></i>
+                                    <time datetime="<?php echo htmlspecialchars($data['date']); ?>"><?php echo date('d M Y', $ts); ?></time>
+                                </span>
+                                <span class="time-pill">
+                                    <i class="bi bi-clock"></i>
+                                    <?php echo htmlspecialchars($data['start']); ?> &ndash; <?php echo htmlspecialchars($data['end']); ?>
+                                </span>
+                            </div>
+                            <p class="card-text text-body-secondary small border-top pt-3 mt-auto mb-0">
                                 <?php echo htmlspecialchars($data['desk']); ?>
                             </p>
                         </div>
@@ -56,48 +93,40 @@
             </div>
 
             <?php if (!$hasEvents) { ?>
-            <div class="alert alert-light border text-center py-4 rounded-4 mb-4">
-                <p class="text-body-secondary mb-0">No upcoming confirmed events scheduled yet. Click "Book Now!" below to reserve the auditorium.</p>
+            <div class="empty-state text-center py-5 px-3 rounded-4 mx-auto mt-3" style="max-width: 36rem;">
+                <div class="empty-icon"><i class="bi bi-calendar-x"></i></div>
+                <h3 class="h5 fw-bold mb-2">Your schedule is clear</h3>
+                <p class="text-body-secondary mb-3">There are no confirmed events coming up. Start planning your next event today.</p>
+                <a href="booking-page.php" class="btn btn-primary rounded-pill px-4">Request a booking</a>
             </div>
             <?php } ?>
 
-            <div class="text-center">
-                <a href="booking-page.php" class="btn btn-primary btn-lg rounded-pill px-5 fw-semibold shadow-sm">Book Now!</a>
-            </div>
         </section>
 
         <section class="container pb-5">
             <div class="row g-4 row-cols-1 row-cols-md-2">
                 <div class="col">
-                    <div class="card h-100 border-0 shadow-sm rounded-4">
-                        <div class="card-body p-4 d-flex flex-column justify-content-between">
-                            <div class="d-flex align-items-start gap-3 mb-3">
-                                <img src="../img/logofect.png" alt="Profile" width="56" height="56" class="bg-primary bg-opacity-10 rounded-3 p-2 object-fit-contain flex-shrink-0">
-                                <div>
-                                    <h3 class="h5 fw-bold mb-1">Profile</h3>
-                                    <p class="text-body-secondary small mb-0">Hare'e ita bo'ot nia profile.</p>
-                                </div>
+                    <div class="card h-100 rounded-4 dashboard-link-card">
+                        <div class="card-body p-4 d-flex align-items-center gap-3">
+                            <div class="dashboard-link-icon"><i class="bi bi-person-circle"></i></div>
+                            <div class="flex-grow-1">
+                                <h3 class="h5 fw-bold mb-1">Your profile</h3>
+                                <p class="text-body-secondary small mb-0">Manage your account details.</p>
                             </div>
-                            <div class="text-end">
-                                <a href="profile-page.php" class="btn btn-primary btn-sm px-4 fw-semibold">Perfil</a>
-                            </div>
+                            <a href="profile-page.php" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">View</a>
                         </div>
                     </div>
                 </div>
 
                 <div class="col">
-                    <div class="card h-100 border-0 shadow-sm rounded-4">
-                        <div class="card-body p-4 d-flex flex-column justify-content-between">
-                            <div class="d-flex align-items-start gap-3 mb-3">
-                                <img src="../img/logofect.png" alt="About Auditorium" width="56" height="56" class="bg-primary bg-opacity-10 rounded-3 p-2 object-fit-contain flex-shrink-0">
-                                <div>
-                                    <h3 class="h5 fw-bold mb-1">About Auditorium</h3>
-                                    <p class="text-body-secondary small mb-0">Hare'e Detallu kona-ba Auditorium.</p>
-                                </div>
+                    <div class="card h-100 rounded-4 dashboard-link-card">
+                        <div class="card-body p-4 d-flex align-items-center gap-3">
+                            <div class="dashboard-link-icon"><i class="bi bi-buildings"></i></div>
+                            <div class="flex-grow-1">
+                                <h3 class="h5 fw-bold mb-1">About the auditorium</h3>
+                                <p class="text-body-secondary small mb-0">Explore facilities and venue details.</p>
                             </div>
-                            <div class="text-end">
-                                <a href="detail-page.php" class="btn btn-primary btn-sm px-4 fw-semibold">Detail</a>
-                            </div>
+                            <a href="detail-page.php" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">Explore</a>
                         </div>
                     </div>
                 </div>
@@ -105,9 +134,9 @@
         </section>
     </main>
 
-    <footer class="bg-primary text-white-50 text-center py-3 mt-auto small">
+    <footer class="site-footer text-white-50 text-center py-3 mt-auto small">
         <div class="container">
-            <p class="mb-0">&copy; 2024 FECT Auditorium Booking &bull; <a href="logout.php" class="text-white fw-semibold text-decoration-none">Log Out</a></p>
+            <p class="mb-0">&copy; <?php echo date('Y'); ?> FECT Auditorium Booking &bull; <a href="logout.php" class="text-white fw-semibold text-decoration-none">Log out</a></p>
         </div>
     </footer>
 

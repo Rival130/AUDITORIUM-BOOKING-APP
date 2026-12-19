@@ -27,16 +27,16 @@
                 <span class="badge rounded-pill hero-badge px-3 py-2 mb-4 text-uppercase fw-medium fade-up">
                     <i class="bi bi-cpu me-1"></i>FECT &bull; Engineering &amp; Technology
                 </span>
-                <h1 class="fw-bold mb-3 fade-up">FECT's Auditorium</h1>
+                <h1 class="fw-bold mb-3 fade-up">A space for ideas to take shape.</h1>
                 <p class="lead text-white-75 mx-auto mb-4 fade-up" style="max-width: 38rem;">
-                    Booking System &mdash; Check upcoming confirmed events or sign in to reserve the auditorium.
+                    Discover what’s happening at the FECT Auditorium, or sign in to plan your next event.
                 </p>
                 <div class="d-flex flex-wrap justify-content-center gap-3 fade-up">
                     <a href="admin/index.php" class="btn btn-light btn-lg rounded-pill fw-semibold text-primary px-4 btn-hero">
-                        <i class="bi bi-calendar-plus me-2"></i>Book Auditorium
+                        <i class="bi bi-calendar-plus me-2"></i>Book the auditorium
                     </a>
                     <a href="#upcoming-events" class="btn btn-outline-light btn-lg rounded-pill px-4 btn-hero">
-                        <i class="bi bi-arrow-down-circle me-2"></i>View Schedule
+                        <i class="bi bi-arrow-down-circle me-2"></i>Explore the schedule
                     </a>
                 </div>
             </div>
@@ -44,9 +44,9 @@
 
         <section id="upcoming-events" class="container py-5">
             <div class="text-center mx-auto mb-5" style="max-width: 40rem;">
-                <div class="section-kicker mb-2">Schedule</div>
-                <h2 class="fw-bold mb-2">Upcoming Confirmed Events</h2>
-                <p class="text-body-secondary mb-0">Bemvindu mai Website ba FECT Auditorium Booking</p>
+                <div class="section-kicker mb-2">What's on</div>
+                <h2 class="fw-bold mb-2">Upcoming events</h2>
+                <p class="text-body-secondary mb-0">Explore confirmed events taking place at the FECT Auditorium.</p>
             </div>
 
             <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3">
@@ -80,7 +80,7 @@
                             <div class="d-flex flex-wrap gap-2 mb-3">
                                 <span class="time-pill">
                                     <i class="bi bi-calendar3"></i>
-                                    <time datetime="<?php echo htmlspecialchars($data['date']); ?>"><?php echo htmlspecialchars($data['date']); ?></time>
+                                    <time datetime="<?php echo htmlspecialchars($data['date']); ?>"><?php echo date('d M Y', $ts); ?></time>
                                 </span>
                                 <span class="time-pill">
                                     <i class="bi bi-clock"></i>
@@ -105,9 +105,9 @@
             <?php if (!$hasEvents) { ?>
             <div class="empty-state text-center py-5 px-3 rounded-4 mx-auto mt-3" style="max-width: 36rem;">
                 <div class="empty-icon"><i class="bi bi-calendar-x"></i></div>
-                <h3 class="h5 fw-bold mb-2">No Upcoming Events</h3>
-                <p class="text-body-secondary mb-3">There are currently no confirmed events scheduled. Log in to submit a new auditorium booking request.</p>
-                <a href="admin/index.php" class="btn btn-primary rounded-pill px-4">Submit a Booking</a>
+                <h3 class="h5 fw-bold mb-2">No events scheduled just yet</h3>
+                <p class="text-body-secondary mb-3">There are no upcoming confirmed events. Sign in to submit an auditorium booking request.</p>
+                <a href="admin/index.php" class="btn btn-primary rounded-pill px-4">Request a booking</a>
             </div>
             <?php } ?>
         </section>
