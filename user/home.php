@@ -1,6 +1,7 @@
 <?php
     include 'head.php';
     require '../koneksaun.php';
+    /** @var mysqli $konek */
 ?>
 
 <body class="d-flex flex-column min-vh-100">
