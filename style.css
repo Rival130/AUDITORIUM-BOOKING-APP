@@ -1,0 +1,243 @@
+@font-face {
+    font-family: 'Roboto';
+    src: url(fonts/Roboto-Light.ttf) format('truetype');
+    font-weight: 300;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Roboto';
+    src: url(fonts/Roboto-Regular.ttf) format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Roboto';
+    src: url(fonts/Roboto-Medium.ttf) format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Roboto';
+    src: url(fonts/Roboto-Bold.ttf) format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Roboto';
+    src: url(fonts/Roboto-Black.ttf) format('truetype');
+    font-weight: 900;
+    font-style: normal;
+}
+
+:root {
+    --brutal-bg: #f4f1ea;
+    --brutal-surface: #ffffff;
+    --brutal-black: #000000;
+    --brutal-yellow: #ffde00;
+    --brutal-blue: #3b82f6;
+    --brutal-green: #7bf1a8;
+    --brutal-red: #ff5c5c;
+    --brutal-shadow: 6px 6px 0 #000000;
+    --brutal-shadow-sm: 4px 4px 0 #000000;
+
+    --bs-primary: #000000;
+    --bs-primary-rgb: 0, 0, 0;
+    --bs-body-font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --bs-body-bg: var(--brutal-bg);
+    --bs-body-color: #000000;
+    --bs-border-radius: 0;
+    --bs-border-radius-sm: 0;
+    --bs-border-radius-lg: 0;
+    --bs-border-radius-xl: 0;
+    --bs-border-radius-xxl: 0;
+    --bs-border-radius-pill: 0;
+}
+
+body {
+    background-color: var(--brutal-bg);
+    background-image: radial-gradient(#000000 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: #000000;
+}
+
+body.login {
+    background-color: #ffde00;
+    background-image: radial-gradient(#000000 1.25px, transparent 1.25px);
+    background-size: 22px 22px;
+}
+
+/* Sharp Brutalist Overrides */
+.rounded,
+.rounded-3,
+.rounded-4,
+.rounded-pill {
+    border-radius: 0 !important;
+}
+
+.bg-primary {
+    background-color: #000000 !important;
+}
+
+.navbar.bg-primary {
+    border-bottom: 4px solid #ffde00;
+}
+
+.navbar-brand {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 900 !important;
+}
+
+.navbar-toggler {
+    border: 2px solid #ffde00 !important;
+    border-radius: 0 !important;
+}
+
+footer.bg-primary {
+    border-top: 4px solid #ffde00;
+    color: #ffffff !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Brutalist Buttons */
+.btn {
+    border-radius: 0 !important;
+    border: 3px solid #000000 !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    box-shadow: var(--brutal-shadow-sm);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #000000;
+}
+
+.btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 #000000;
+}
+
+.btn-primary {
+    background-color: #ffde00 !important;
+    color: #000000 !important;
+}
+
+.btn-primary:hover {
+    background-color: #ffe84d !important;
+    color: #000000 !important;
+}
+
+.btn-light {
+    background-color: #ffde00 !important;
+    color: #000000 !important;
+}
+
+.btn-light:hover {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+.btn-outline-light {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+.btn-outline-light:hover {
+    background-color: #7bf1a8 !important;
+    color: #000000 !important;
+}
+
+/* Hero Section */
+.hero-banner {
+    background-image: linear-gradient(135deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.68) 100%), url(img/auditorium.jpg);
+    background-size: cover;
+    background-position: center;
+    border-bottom: 4px solid #000000;
+}
+
+.hero-banner .badge {
+    background-color: #ffde00 !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    box-shadow: 3px 3px 0 #000000;
+}
+
+.hero-banner h1 {
+    font-weight: 900 !important;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    text-shadow: 4px 4px 0 #000000;
+}
+
+/* Brutalist Cards */
+.card {
+    border: 3px solid #000000 !important;
+    border-radius: 0 !important;
+    background-color: #ffffff !important;
+    box-shadow: var(--brutal-shadow) !important;
+}
+
+.event-card {
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.event-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 #000000 !important;
+}
+
+.badge {
+    border-radius: 0 !important;
+    border: 2px solid #000000 !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    background-color: #7bf1a8 !important;
+    color: #000000 !important;
+}
+
+/* Forms & Alerts */
+.form-label {
+    text-transform: uppercase;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-weight: 700 !important;
+    letter-spacing: 0.03em;
+}
+
+.form-control,
+.form-select {
+    border: 3px solid #000000 !important;
+    border-radius: 0 !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-weight: 500;
+    box-shadow: 3px 3px 0 #000000;
+}
+
+.form-control:focus,
+.form-select:focus {
+    outline: none !important;
+    box-shadow: 5px 5px 0 #000000 !important;
+    background-color: #fffdf0 !important;
+}
+
+.alert {
+    border: 3px solid #000000 !important;
+    border-radius: 0 !important;
+    box-shadow: var(--brutal-shadow-sm);
+    font-weight: 700;
+}
+
+.alert-danger {
+    background-color: #ff5c5c !important;
+    color: #000000 !important;
+}
+
+.alert-light {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
