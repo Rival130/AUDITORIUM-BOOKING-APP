@@ -16,16 +16,16 @@ $q3 = mysqli_query($konek, "SELECT COUNT(*) AS total FROM user");
 if ($q3) { $r3 = mysqli_fetch_assoc($q3); $total_users = $r3['total']; }
 ?>
 
-<div class="container-fluid px-0" style="max-width: 1200px;">
-    <div class="card bg-primary text-white border-0 shadow-sm rounded-4 mb-4">
+<div class="container-fluid px-0 admin-dashboard" style="max-width: 1200px;">
+    <div class="card admin-welcome bg-primary text-white border-0 shadow-sm rounded-4 mb-4">
         <div class="card-body p-4">
             <h1 class="h3 fw-bold mb-1">Bem Vindu!</h1>
             <p class="text-white-75 mb-0">Manage FECT Auditorium bookings, confirm event schedules, and administer user accounts.</p>
         </div>
     </div>
 
-    <div class="row g-3 mb-4">
-        <div class="col-12 col-sm-4">
+    <div class="row g-3 mb-4 admin-stat-grid">
+        <div class="col-12 col-md-4 col-sm-6">
             <div class="card border-0 shadow-sm rounded-4 h-100">
                 <div class="card-body p-4">
                     <div class="text-uppercase text-body-secondary fw-semibold small mb-1">Total Bookings</div>

@@ -22,7 +22,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
     <nav class="navbar navbar-dark bg-primary shadow-sm" aria-label="Admin top navigation">
       <div class="container-fluid px-3 px-md-4">
         <div class="d-flex align-items-center gap-2">
-          <button class="btn btn-outline-light btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-label="Toggle sidebar menu">
+          <button id="adminMenuToggle" class="btn btn-outline-light btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-expanded="false" aria-label="Toggle sidebar menu">
             <span class="navbar-toggler-icon" style="width: 1.15em; height: 1.15em;"></span>
           </button>
 
@@ -32,7 +32,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
           </a>
         </div>
 
-        <a href="logout.php" class="btn btn-outline-light btn-sm fw-semibold px-3">Log Out</a>
+        <a href="logout.php" class="btn admin-top-logout btn-outline-light btn-sm fw-semibold px-3">Log Out</a>
       </div>
     </nav>
   </header>
