@@ -1,4 +1,11 @@
-<?php include '../koneksaun.php';
+<?php
+if (session_status() !== PHP_SESSION_ACTIVE) {
+  session_start();
+}
+if (empty($_SESSION['admin_table_csrf'])) {
+  $_SESSION['admin_table_csrf'] = bin2hex(random_bytes(32));
+}
+include '../koneksaun.php';
 $current_page = basename($_SERVER['PHP_SELF']);
 ?>
 
@@ -13,7 +20,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="all,follow">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261228-responsive">
+  <link rel="stylesheet" href="css/style.css?v=20261228-tables">
 </head>
 
 <body class="d-flex flex-column min-vh-100">

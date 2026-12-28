@@ -1,4 +1,9 @@
 <?php
+session_start();
+if (($_SESSION['nivel'] ?? '') !== 'admin') {
+  header('Location: index.php');
+  exit;
+}
 include 'header.php';
 $id = base64_decode($_GET["id"]);
 $sqlku = mysqli_query($konek, "SELECT * FROM user WHERE id_user='$id'");
