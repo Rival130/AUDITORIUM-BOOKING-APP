@@ -1,169 +1,84 @@
-<?php include 'header.php';
-?>
+<?php include 'header.php'; ?>
 
-<head>
-	<style>
-		table {
-			border-collapse: collapse;
-			width: 100%;
-		}
-		th,
-		td {
-			text-align: left;
-			padding: 8px;
-		}
+<section class="container-fluid px-0 admin-table-page" data-admin-table="book" data-csrf="<?php echo htmlspecialchars($_SESSION['admin_table_csrf'], ENT_QUOTES, 'UTF-8'); ?>">
+	<div class="card">
+		<div class="card-body p-3 p-md-4">
+			<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+				<div>
+					<span class="section-index">BOOKING MANAGEMENT</span>
+					<h1 class="h4 fw-bold mb-0">LISTA EVENTU</h1>
+				</div>
+				<a class="btn btn-primary" href="avizu_aum.php">Create event</a>
+			</div>
 
-		tr:nth-child(even) {
-			background-color: #f2f2f2
-		}
+			<div class="admin-table-tools">
+				<div class="admin-table-search">
+					<label class="visually-hidden" for="table-search">Search events</label>
+					<input id="table-search" class="form-control" type="search" maxlength="200" data-table-search placeholder="Search title, organizer, ID, date..." autocomplete="off">
+					<button class="btn btn-outline-secondary" type="button" data-clear-search aria-label="Clear search">Clear</button>
+				</div>
+				<div class="admin-table-filters">
+					<label class="visually-hidden" for="event-status-filter">Filter by status</label>
+					<select id="event-status-filter" class="form-select" data-filter="status">
+						<option value="">All statuses</option>
+						<option value="accept">Confirmed</option>
+						<option value="not_accept">Unconfirmed</option>
+					</select>
+					<label class="admin-date-filter">From <input class="form-control" type="date" data-filter="date_from"></label>
+					<label class="admin-date-filter">To <input class="form-control" type="date" data-filter="date_to"></label>
+					<button class="btn btn-outline-secondary" type="button" data-clear-filters>Clear filters</button>
+				</div>
+				<div class="admin-table-meta">
+					<span data-result-count aria-live="polite">Loading bookings...</span>
+					<div class="admin-active-filters" data-active-filters aria-live="polite"></div>
+				</div>
+			</div>
 
-		th {
-			background-color: #262e69;
-			color: white;
-		}
+			<div class="admin-bulk-toolbar" data-bulk-toolbar hidden>
+				<strong><span data-selected-count>0</span> selected</strong>
+				<div class="admin-bulk-controls">
+					<label class="visually-hidden" for="bulk-event-status">Set selected booking status</label>
+					<select id="bulk-event-status" class="form-select" data-bulk-value>
+						<option value="accept">Set confirmed</option>
+						<option value="not_accept">Set unconfirmed</option>
+					</select>
+					<button class="btn btn-primary" type="button" data-bulk-action="status">Update status</button>
+					<button class="btn btn-outline-danger" type="button" data-bulk-action="delete">Delete selected</button>
+					<button class="btn btn-outline-secondary" type="button" data-cancel-selection>Cancel</button>
+				</div>
+			</div>
 
-		.pagination {
-			display: inline-block;
-		}
-
-		.pagination li {
-			color: black;
-			float: left;
-			padding: 8px 16px;
-			text-decoration: none;
-			transition: background-color .3s;
-			border: 1px solid #ddd;
-		    margin: 0 .2rem;
-		}
-
-		.pagination li.active {
-			background-color: #262e69;
-			color: white;
-			border: 0px solid #262e69;
-		}
-
-		.pagination li:hover:not(.active) {
-			background-color: #ddd;
-		}
-	</style>
-</head>
-
-<section class="statistics">
-	<div class="card-body">
-		<h3>LISTA EVENTU</h3>
-		<div class="table-responsive">
-			<table class="table">
-				<tr>
-					<th>NO</th>
-					<th>TITLE</th>
-					<th>ORGANIZER</th>
-					<th>PHONE NUMBER</th>
-					<th>DATE</th>
-					<th>START</th>
-					<th>END</th>
-					<th>DESCRIPTION</th>
-					<th>STATUS</th>
-					<th colspan="2">ASAUN</th>
-				</tr>
-
-				<?php
-				// Include / load file koneksaun.php
-				$page = (isset($_GET['page'])) ? $_GET['page'] : 1;
-
-				$limit = 5; // Jumlah data per halamannya
-
-				// Untuk menentukan dari data ke berapa yang akan ditampilkan pada tabel yang ada di database
-				$limit_start = ($page - 1) * $limit;
-
-				// Buat query untuk menampilkan data siswa sesuai limit yang ditentukan
-				$sql = mysqli_query($konek, "SELECT * FROM book LIMIT " . $limit_start . "," . $limit);
-
-				$no = $limit_start + 1; // Untuk penomoran tabel
-				while ($data = mysqli_fetch_array($sql)) { // Ambil semua data dari hasil eksekusi $sql
-				?>
-					<tr>
-						<td> <?php echo $no; ?></td>
-						<td> <?php echo $data['title']; ?></td>
-						<td> <?php echo $data['responsavel']; ?></td>
-						<td> <?php echo $data['phone_nu']; ?></td>
-						<td> <?php echo $data['date']; ?></td>
-						<td> <?php echo $data['start']; ?></td>
-						<td> <?php echo $data['end']; ?></td>
-						<td> <?php echo $data['desk']; ?></td>
-						<td><?php
-    $status = $data['status'];
-    if ($status === 'accept') {
-        echo 'Confirmed';
-    } elseif ($status === 'not_accept') {
-        echo 'Unconfirmed';
-    } else {
-        echo 'Unknown'; // Handle other possible values if needed
-    }
-?></td>
-						<td> <a href="avizu_edit.php?id=<?php echo base64_encode($data['id_event']); ?>">EDIT</a></td>
-						<td> <a href="avizu_apga.php?id=<?php echo $data['id_event']; ?> ">DELETE</a></td>
-					</tr>
-				<?php
-					$no++; // Tambah 1 setiap kali looping
-				}
-				?>
-			</table>
+			<div class="table-responsive admin-data-wrap" data-table-scroll>
+				<table class="table table-striped table-hover align-middle mb-0 admin-table">
+					<thead>
+						<tr>
+							<th class="admin-select-column"><input type="checkbox" class="form-check-input" data-select-all aria-label="Select all loaded events"></th>
+							<th><button type="button" data-sort="id_event">ID</button></th>
+							<th><button type="button" data-sort="title">TITLE</button></th>
+							<th><button type="button" data-sort="responsavel">ORGANIZER</button></th>
+							<th><button type="button" data-sort="phone_nu">PHONE</button></th>
+							<th><button type="button" data-sort="date">DATE</button></th>
+							<th><button type="button" data-sort="start">START</button></th>
+							<th><button type="button" data-sort="end">END</button></th>
+							<th><button type="button" data-sort="desk">DESCRIPTION</button></th>
+							<th><button type="button" data-sort="status">STATUS</button></th>
+							<th>ACTION</th>
+						</tr>
+					</thead>
+					<tbody data-table-body>
+						<tr><td colspan="11" class="admin-table-message">Loading bookings...</td></tr>
+					</tbody>
+				</table>
+				<div class="admin-table-loader" data-table-loader hidden>Loading more records...</div>
+				<div class="admin-table-sentinel" data-table-sentinel aria-hidden="true"></div>
+				<div class="admin-table-end" data-table-end hidden>End of results</div>
+			</div>
+			<div class="admin-table-error" data-table-error role="alert" hidden></div>
+			<button class="btn btn-outline-secondary" type="button" data-retry hidden>Retry loading</button>
+			<div class="admin-table-notice" data-table-notice role="status" aria-live="polite"></div>
 		</div>
 	</div>
-
-	<ul class="pagination">
-		<!-- LINK FIRST AND PREV -->
-		<?php
-		if ($page == 1) { // Jika page adalah page ke 1, maka disable link PREV
-		?>
-			<li class="disabled"><a href="#">ANTES</a></li>
-			<li class="disabled"><a href="#">&laquo;</a></li>
-		<?php
-		} else { // Jika page bukan page ke 1
-			$link_prev = ($page > 1) ? $page - 1 : 1;
-		?>
-			<li><a href="avizu_fosai.php?page=1">DEPOIS</a></li>
-			<li><a href="avizu_fosai.php?page=<?php echo $link_prev; ?>">&laquo;</a></li>
-		<?php
-		}
-		?>
-		<!-- LINK NUMBER -->
-
-		<?php
-		// Buat query untuk menghitung semua jumlah data
-		$sql2 = mysqli_query($konek, "SELECT COUNT(*) AS TOTAL FROM book");
-		$get_jumlah = mysqli_fetch_array($sql2);
-
-		$jumlah_page = ceil($get_jumlah['TOTAL'] / $limit); // Hitung jumlah halamannya
-		$jumlah_number = 3; // Tentukan jumlah link number sebelum dan sesudah page yang aktif
-		$start_number = ($page > $jumlah_number) ? $page - $jumlah_number : 1; // Untuk awal link number
-		$end_number = ($page < ($jumlah_page - $jumlah_number)) ? $page + $jumlah_number : $jumlah_page; // Untuk akhir link number
-
-		for ($i = $start_number; $i <= $end_number; $i++) {
-			$link_active = ($page == $i) ? ' class="active"' : '';
-		?>
-			<li<?php echo $link_active; ?>><a href="avizu_fosai.php?page=<?php echo $i; ?>"><?php echo $i; ?></a></li>
-			<?php
-		}
-			?>
-			<!-- LINK NEXT AND LAST -->
-			<?php
-			// Jika page sama dengan jumlah page, maka disable link NEXT nya
-			// Artinya page tersebut adalah page terakhir 
-			if ($page == $jumlah_page) { // Jika page terakhir
-			?>
-				<li class="disabled"><a href="#">&raquo;</a></li>
-				<li class="disabled"><a href="#">DEPOIS</a></li>
-			<?php
-			} else { // Jika Bukan page terakhir
-				$link_next = ($page < $jumlah_page) ? $page + 1 : $jumlah_page;
-			?>
-				<li><a href="avizu_fosai.php?page=<?php echo $link_next; ?>">&raquo;</a></li>
-				<li><a href="avizu_fosai.php?page=<?php echo $jumlah_page; ?>">DEPOIS</a></li>
-			<?php
-			}
-			?>
-	</ul>
 </section>
 
+<script src="table.js?v=20261228-table-features-2" defer></script>
 <?php include 'footer.php'; ?>
