@@ -50,6 +50,23 @@ INSERT INTO `book` (`id_event`, `id_user`, `title`, `responsavel`, `phone_nu`, `
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `tbla_avizu`
+--
+
+CREATE TABLE `tbla_avizu` (
+  `id_avizu` int(11) NOT NULL AUTO_INCREMENT,
+  `loron` varchar(50) NOT NULL,
+  `titulu_avizu` varchar(500) NOT NULL,
+  `deskrisaun_avizu` text NOT NULL,
+  `data_publika` date NOT NULL,
+  `user` varchar(255) NOT NULL,
+  `status` varchar(100) NOT NULL,
+  PRIMARY KEY (`id_avizu`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `detail`
 --
 
