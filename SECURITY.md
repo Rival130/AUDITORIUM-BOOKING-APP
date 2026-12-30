@@ -1,18 +1,24 @@
 # Seguransa
 
-Aplikasaun ne'e dezenvolve ba aprendizajen no demonstrasaun. Labele uza dala
-rahun iha ambiente produksaun to'o problema seguransa importante sira tuir mai
-selesa ona:
+Aplikasaun ne'e ba aprendizajen no demonstrasaun. Antes uza iha ambiente
+produsaun:
 
-- Password iha database estokadu iha textu klaru. Implementa `password_hash()`
-  no `password_verify()`.
-- Uza prepared statements iha `mysqli` atu prevene SQL injection.
-- Verifika session no nivel uza-na'in iha kada págin administrasaun.
-- Adisiona CSRF token ba formuláriu ne'ebe muda ou hamos dadus.
-- Valida no impede konflitu loron no tempu entre reserva.
-- Proteje pasta upload no limita tipu no tamañu ficheiru.
-- Foti seña/kredensiál husi kode no uza konfigurasaun ambiente.
+- Troka konta/password demo hotu, configura database ho utilizadór no
+  password seguru, no limita permisaun database ba ne'ebé aplikasaun presiza.
+- Uza HTTPS. Cookie sesssaun `Secure` ativa automaticamente bainhira
+  koneksaun HTTPS.
+- Password konta foun no password ne'ebé troka rai ho `password_hash()`.
+  Login uza `password_verify()` no atualiza password legadu ne'ebé iha textu
+  klaru ba hash depois de autentikasaun susesu.
+- Pájin no endpoint administrasaun verifica role iha servidor. Sesssaun
+  remata depois minutu 30 la iha atividade.
+- Formuláriu no asaun API ne'ebé muda dadus verifika token CSRF. SQL CRUD
+  utiliza statement prepared; input sai escaping bainhira renderiza.
+- Kontentu avizu sanitiza ho lista tag HTML no ligasaun ne'ebé permitidu.
+- Erro PHP la hatudu ba vizitante; koneksaun database responde ho mensajen
+  jerál no detalhe erro rai iha log servidor.
+- Sistema atual la suporta upload imajen eventu. Se aumenta upload, valida
+  tipu kontentu, tamañu, naran ficheiru no lokalizasaun armazenamentu.
 
-Se ita hetan vulnerabilidade seguransa, informasaun ba ema ne'ebe jere
-rekursu/fakuldade liu-liu inisial hodi rezolve problema antes publika dadus
-técniku.
+Implementa rate limiting login, MFA ba konta administradór, backup no
+monitorizasaun log antes loke aplikasaun ba Internet.

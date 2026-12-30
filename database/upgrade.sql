@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS `tbla_avizu` (
   `deskrisaun_avizu` text NOT NULL,
   `data_publika` date NOT NULL,
   `user` varchar(255) NOT NULL,
+  `priority` enum('normal','important','urgent') NOT NULL DEFAULT 'normal',
   `status` varchar(100) NOT NULL,
   PRIMARY KEY (`id_avizu`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

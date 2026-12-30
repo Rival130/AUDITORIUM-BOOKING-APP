@@ -1,7 +1,10 @@
 <?php
-session_start();
+require_once __DIR__ . '/../security.php';
+app_require_user();
 require '../koneksaun.php';
 include 'head.php';
+$bookingFlash = $_SESSION['booking_flash'] ?? null;
+unset($_SESSION['booking_flash']);
 ?>
 
 <body class="d-flex flex-column min-vh-100">
@@ -22,6 +25,10 @@ include 'navbar.php';
                         </div>
 
                         <form action="booking.php" method="POST">
+                            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(app_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
+                            <?php if (is_array($bookingFlash)) { ?>
+                                <div class="alert alert-<?php echo ($bookingFlash['type'] ?? '') === 'success' ? 'success' : 'danger'; ?>" role="status"><?php echo htmlspecialchars((string)($bookingFlash['message'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></div>
+                            <?php } ?>
                             <div class="mb-3">
                                 <label for="title" class="form-label fw-semibold small">Event Title</label>
                                 <input id="title" type="text" class="form-control" name="txttitle" required data-msg="Please enter the event title" placeholder="e.g. Engineering Seminar">
@@ -74,7 +81,7 @@ include 'navbar.php';
 
 <footer class="bg-primary text-white-50 text-center py-3 mt-auto small">
     <div class="container">
-        <p class="mb-0">&copy; 2024 FECT Auditorium Booking &bull; <a href="logout.php" class="text-white fw-semibold text-decoration-none">Log Out</a></p>
+        <p class="mb-0">&copy; 2024 FECT Auditorium Booking</p>
     </div>
 </footer>
 

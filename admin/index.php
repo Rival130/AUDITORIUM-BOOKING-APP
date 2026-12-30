@@ -1,3 +1,11 @@
+<?php
+require_once __DIR__ . '/../security.php';
+app_start_session();
+if (app_is_authenticated()) {
+  header(($_SESSION['nivel'] ?? '') === 'admin' ? 'Location: master.php' : 'Location: ../user/home.php');
+  exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -35,13 +43,14 @@
                   <p class="text-body-secondary small mb-0">Sign in to manage or book the FECT Auditorium</p>
                 </div>
 
-                <?php if (isset($_GET['mensajen']) && ($_GET['mensajen'] === 'falla' || $_GET['mensajen'] === 'lalos')) { ?>
+                <?php if (isset($_GET['mensajen']) && in_array($_GET['mensajen'], ['falla', 'lalos', 'error'], true)) { ?>
                   <div class="alert alert-danger py-2 small" role="alert">
                     Invalid username or password. Please try again.
                   </div>
                 <?php } ?>
 
                 <form action="login.php" method="POST">
+                  <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(app_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
                   <div class="mb-3">
                     <label for="login-username" class="form-label fw-semibold small">Username</label>
                     <input id="login-username" type="text" class="form-control" name="txtusername" required data-msg="Please enter your username" placeholder="Enter your username" autocomplete="username">

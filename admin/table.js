@@ -419,6 +419,14 @@
         edit.saving = true;
         saveButton.disabled = true;
         try {
+            var confirmed = window.adminConfirm
+                ? await window.adminConfirm('Save changes?', 'Update this event or user record?', 'Save Changes')
+                : true;
+            if (!confirmed) {
+                edit.saving = false;
+                saveButton.disabled = false;
+                return;
+            }
             var response = await fetch('table_api.php?entity=' + encodeURIComponent(entity), {
                 method: 'POST',
                 headers: {
@@ -450,10 +458,28 @@
 
     async function runBulkAction(action, ids, value) {
         if (!ids.length) return;
-        var message = action === 'delete'
-            ? 'Delete ' + ids.length + ' selected record(s)? This cannot be undone.'
-            : 'Apply this change to ' + ids.length + ' selected record(s)?';
-        if (!window.confirm(message)) return;
+        var title;
+        var message;
+        var confirmLabel;
+        if (action === 'delete') {
+            title = 'Delete selected records?';
+            message = 'Delete ' + ids.length + ' selected record(s)? This cannot be undone.';
+            confirmLabel = 'Confirm Delete';
+        } else if (entity === 'book') {
+            title = value === 'accept' ? 'Approve selected events?' : 'Mark selected events unconfirmed?';
+            message = value === 'accept'
+                ? 'Make ' + ids.length + ' selected event(s) publicly confirmed?'
+                : 'Mark ' + ids.length + ' selected event(s) as unconfirmed?';
+            confirmLabel = value === 'accept' ? 'Approve' : 'Set Unconfirmed';
+        } else {
+            title = 'Update selected account levels?';
+            message = 'Apply this account level to ' + ids.length + ' selected user(s)?';
+            confirmLabel = 'Update';
+        }
+        var confirmed = window.adminConfirm
+            ? await window.adminConfirm(title, message, confirmLabel)
+            : window.confirm(message);
+        if (!confirmed) return;
         try {
             var response = await fetch('table_api.php?entity=' + encodeURIComponent(entity), {
                 method: 'POST',
@@ -533,7 +559,9 @@
         }
         var deleteButton = event.target.closest('[data-delete-row]');
         if (deleteButton) {
-            runBulkAction('delete', [deleteButton.dataset.deleteRow], '');
+            deleteButton.disabled = true;
+            runBulkAction('delete', [deleteButton.dataset.deleteRow], '')
+                .finally(function () { deleteButton.disabled = false; });
             return;
         }
         var editableCell = event.target.closest('.admin-editable-cell');
@@ -582,9 +610,14 @@
     });
 
     pageRoot.querySelectorAll('[data-bulk-action]').forEach(function (button) {
-        button.addEventListener('click', function () {
+        button.addEventListener('click', async function () {
             var valueControl = pageRoot.querySelector('[data-bulk-value]');
-            runBulkAction(button.dataset.bulkAction, Array.from(selected), valueControl ? valueControl.value : '');
+            button.disabled = true;
+            try {
+                await runBulkAction(button.dataset.bulkAction, Array.from(selected), valueControl ? valueControl.value : '');
+            } finally {
+                button.disabled = false;
+            }
         });
     });
 

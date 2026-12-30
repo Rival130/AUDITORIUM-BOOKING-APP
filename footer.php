@@ -12,8 +12,9 @@
                 <div class="col-6 col-lg-2 offset-lg-1">
                     <h2 class="footer-heading">Explore</h2>
                     <a href="index.php">Home</a>
-                    <a href="#upcoming-events">Schedule</a>
-                    <a href="#how-it-works">How it works</a>
+                    <a href="index.php#upcoming-events">Schedule</a>
+                    <a href="index.php#announcements">Announcements</a>
+                    <a href="index.php#how-it-works">How it works</a>
                 </div>
                 <div class="col-6 col-lg-4">
                     <h2 class="footer-heading">Department</h2>

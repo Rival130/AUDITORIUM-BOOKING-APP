@@ -1,5 +1,6 @@
 <?php
-    session_start();
+    require_once __DIR__ . '/../security.php';
+    app_require_user();
     require '../koneksaun.php';
     include 'head.php';
 ?>
@@ -77,7 +78,7 @@
 
     <footer class="bg-primary text-white-50 text-center py-3 mt-auto small">
         <div class="container">
-            <p class="mb-0">&copy; 2024 FECT Auditorium Booking &bull; <a href="logout.php" class="text-white fw-semibold text-decoration-none">Log Out</a></p>
+            <p class="mb-0">&copy; 2024 FECT Auditorium Booking</p>
         </div>
     </footer>
 

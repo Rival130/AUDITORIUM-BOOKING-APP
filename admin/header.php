@@ -1,7 +1,6 @@
 <?php
-if (session_status() !== PHP_SESSION_ACTIVE) {
-  session_start();
-}
+require_once __DIR__ . '/../security.php';
+app_require_admin();
 if (empty($_SESSION['admin_table_csrf'])) {
   $_SESSION['admin_table_csrf'] = bin2hex(random_bytes(32));
 }
@@ -40,7 +39,10 @@ $current_page = basename($_SERVER['PHP_SELF']);
           </a>
         </div>
 
-        <a href="logout.php" class="btn admin-top-logout btn-outline-light btn-sm fw-semibold px-3">Log Out</a>
+        <form method="post" action="logout.php">
+          <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(app_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
+          <button type="submit" class="btn admin-top-logout btn-outline-light btn-sm fw-semibold px-3" data-confirm data-confirm-title="Log out?" data-confirm-message="Are you sure you want to log out?" data-confirm-button="Log Out">Log Out</button>
+        </form>
       </div>
     </nav>
   </header>
@@ -77,7 +79,10 @@ $current_page = basename($_SERVER['PHP_SELF']);
         </ul>
 
         <div class="border-top pt-3 mt-3">
-          <a href="logout.php" class="btn btn-outline-secondary btn-sm w-100 fw-semibold">Log Out</a>
+          <form method="post" action="logout.php">
+            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(app_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
+            <button type="submit" class="btn btn-outline-secondary btn-sm w-100 fw-semibold" data-confirm data-confirm-title="Log out?" data-confirm-message="Are you sure you want to log out?" data-confirm-button="Log Out">Log Out</button>
+          </form>
         </div>
       </div>
     </aside>

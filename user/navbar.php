@@ -32,7 +32,10 @@
                         <a class="nav-link <?php echo ($current_user_page === 'profile-page.php') ? 'active fw-semibold' : ''; ?>" href="profile-page.php"><i class="bi bi-person-circle me-1"></i>Profile</a>
                     </li>
                     <li class="nav-item ms-md-2">
-                        <a class="btn btn-outline-light btn-sm fw-semibold px-3 py-1 w-100" href="logout.php">Log Out</a>
+                        <form method="post" action="logout.php" onsubmit="return window.confirm('Are you sure you want to log out?');">
+                            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(app_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
+                            <button type="submit" class="btn btn-outline-light btn-sm fw-semibold px-3 py-1 w-100">Log Out</button>
+                        </form>
                     </li>
                 </ul>
             </div>

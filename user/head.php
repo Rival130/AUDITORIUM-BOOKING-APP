@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . '/../security.php';
+app_require_user();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

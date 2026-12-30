@@ -1,9 +1,6 @@
 <?php
-session_start();
-if (($_SESSION['nivel'] ?? '') !== 'admin') {
-  header('Location: index.php');
-  exit;
-}
+require_once __DIR__ . '/../security.php';
+app_require_admin();
 
 include 'header.php';
 
@@ -26,6 +23,7 @@ if ($venueResult && ($venueData = mysqli_fetch_assoc($venueResult))) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  app_require_csrf();
   foreach ($values as $key => $_) {
     $values[$key] = isset($_POST[$key]) && is_string($_POST[$key]) ? trim($_POST[$key]) : '';
   }
@@ -104,7 +102,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="alert alert-<?php echo $messageType !== '' ? $messageType : 'danger'; ?>" role="alert"><?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?></div>
           <?php } ?>
 
-          <form method="POST">
+          <form method="POST" data-confirm data-confirm-title="Create event?" data-confirm-message="Create this event with the selected confirmation status?" data-confirm-button="Create Event">
+            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(app_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
             <div class="mb-3">
               <label for="event-title" class="form-label fw-semibold small">Event Title</label>
               <input id="event-title" type="text" name="title" class="form-control" maxlength="500" required value="<?php echo htmlspecialchars($values['title'], ENT_QUOTES, 'UTF-8'); ?>">

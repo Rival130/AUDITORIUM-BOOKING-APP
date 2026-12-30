@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/../security.php';
+app_start_session();
 require_once '../koneksaun.php';
 
 header('Content-Type: application/json; charset=utf-8');
@@ -12,7 +13,7 @@ function respond(int $status, array $data): void
     exit;
 }
 
-if (($_SESSION['nivel'] ?? '') !== 'admin') {
+if (($_SESSION['nivel'] ?? '') !== 'admin' || (int)($_SESSION['id'] ?? 0) < 1) {
     respond(403, ['error' => 'Administrator access is required.']);
 }
 
@@ -211,6 +212,38 @@ if ($action === 'update') {
         }
         if ($field === 'status' && !in_array($value, $config['bulk_values'], true)) {
             respond(422, ['error' => 'Choose a valid booking status.']);
+        }
+        if (in_array($field, ['date', 'start', 'end'], true)) {
+            $currentStatement = $konek->prepare('SELECT date, start, end FROM book WHERE id_event = ? LIMIT 1');
+            $currentStatement->bind_param('i', $id);
+            $currentStatement->execute();
+            $current = $currentStatement->get_result()->fetch_assoc();
+            $currentStatement->close();
+            if (!$current) {
+                respond(404, ['error' => 'The event no longer exists.']);
+            }
+
+            $nextDate = $field === 'date' ? $value : $current['date'];
+            $nextStart = $field === 'start'
+                ? (strlen($value) === 5 ? $value . ':00' : $value)
+                : $current['start'];
+            $nextEnd = $field === 'end'
+                ? (strlen($value) === 5 ? $value . ':00' : $value)
+                : $current['end'];
+            if ($nextEnd <= $nextStart) {
+                respond(422, ['error' => 'The event end time must be after its start time.']);
+            }
+            if ($field === 'date') {
+                $dateCheck = $konek->prepare('SELECT id_event FROM book WHERE date = ? AND id_event <> ? LIMIT 1');
+                $dateCheck->bind_param('si', $nextDate, $id);
+                $dateCheck->execute();
+                $dateCheck->store_result();
+                $dateIsBooked = $dateCheck->num_rows > 0;
+                $dateCheck->close();
+                if ($dateIsBooked) {
+                    respond(422, ['error' => 'Another event or booking already exists for that date.']);
+                }
+            }
         }
     } else {
         if (trim($value) === '' || textLength($value) > ($field === 'username' ? 5000 : 500)) {

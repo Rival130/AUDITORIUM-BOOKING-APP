@@ -3,6 +3,9 @@
 <section class="container-fluid px-0 admin-table-page" data-admin-table="user" data-csrf="<?php echo htmlspecialchars($_SESSION['admin_table_csrf'], ENT_QUOTES, 'UTF-8'); ?>">
 	<div class="card">
 		<div class="card-body p-3 p-md-4">
+			<?php if (isset($_SESSION['user_flash']) && is_array($_SESSION['user_flash'])) { $userFlash = $_SESSION['user_flash']; unset($_SESSION['user_flash']); ?>
+				<div class="alert alert-<?php echo in_array($userFlash['type'] ?? '', ['success', 'danger', 'warning', 'info'], true) ? $userFlash['type'] : 'info'; ?>" role="status"><?php echo htmlspecialchars((string)($userFlash['message'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></div>
+			<?php } ?>
 			<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
 				<div>
 					<span class="section-index">ACCOUNT MANAGEMENT</span>

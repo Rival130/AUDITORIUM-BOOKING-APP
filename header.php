@@ -20,13 +20,18 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link fw-medium" href="#upcoming-events">
+                        <a class="nav-link fw-medium" href="index.php#upcoming-events">
                             <i class="bi bi-calendar-event me-1"></i>Schedule
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link fw-medium" href="#how-it-works">
+                        <a class="nav-link fw-medium" href="index.php#how-it-works">
                             <i class="bi bi-grid me-1"></i>How it works
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="index.php#announcements">
+                            <i class="bi bi-megaphone me-1"></i>Announcements
                         </a>
                     </li>
                     <li class="nav-item">

@@ -1,5 +1,6 @@
 <?php
-    session_start();
+    require_once __DIR__ . '/../security.php';
+    app_require_user();
     require '../koneksaun.php';
     include 'head.php';
 ?>
@@ -18,14 +19,23 @@
                             <p class="text-body-secondary small text-center mb-4">Your registered account information</p>
                             
 <?php
-  $username = $_SESSION['username'];
+  $row = null;
+  $profileLoadError = false;
+  try {
+    $profileStatement = $konek->prepare('SELECT username, email FROM user WHERE id_user = ? LIMIT 1');
+    $userId = (int)($_SESSION['id'] ?? 0);
+    $profileStatement->bind_param('i', $userId);
+    $profileStatement->execute();
+    $row = $profileStatement->get_result()->fetch_assoc() ?: null;
+    $profileStatement->close();
+  } catch (mysqli_sql_exception $exception) {
+    error_log('Unable to load user profile: ' . $exception->getMessage());
+    $profileLoadError = true;
+  }
 
-  $sql = "SELECT * FROM user WHERE username = '$username'";
-  $result = mysqli_query($konek, $sql);
-
-  if (mysqli_num_rows($result) > 0) {
-    $row = mysqli_fetch_assoc($result);
-
+  if ($profileLoadError) {
+    echo '<div class="alert alert-warning" role="status">Your profile is temporarily unavailable.</div>';
+  } elseif ($row) {
     echo '<div class="table-responsive mb-4">
       <table class="table table-borderless align-middle mb-0">
         <tbody>
@@ -61,7 +71,7 @@
 
     <footer class="bg-primary text-white-50 text-center py-3 mt-auto small">
         <div class="container">
-            <p class="mb-0">&copy; 2024 FECT Auditorium Booking &bull; <a href="logout.php" class="text-white fw-semibold text-decoration-none">Log Out</a></p>
+            <p class="mb-0">&copy; 2024 FECT Auditorium Booking</p>
         </div>
     </footer>
 

@@ -10,7 +10,8 @@ eventu.
 
 - Kria konta no tama ba sistema.
 - Haree eventu aprova no iha loron futuru.
-- Haree avizu ne'ebé publika.
+- Haree avizu publika ho prioridade, formatu ne'ebé permitidu, no pájina detallu.
+- Haree pájina detallu eventu aprova.
 - Submete proposta reserva ho titulu, responsável, telefone, loron, tempu,
   no deskrisaun.
 - Haree perfil no informasaun auditorium.
@@ -18,8 +19,9 @@ eventu.
 ### Administradór
 
 - Haree dashboard no estatístika reserva.
-- Haree, edita, aprova, ka hamos eventu.
-- Kria eventu no jere avizu iha pájina ketak.
+- Kria, haree, edita, aprova, ka hamos eventu.
+- Kria, buka, filtra, ordena, edita, publika, arkiva, ka hamos avizu.
+- Konfirma asaun importante iha modal administrasaun.
 - Haree, edita, ka hamos konta uza-na'in.
 - Troka nivel uza-na'in ba `admin` ka `normal`.
 
@@ -37,7 +39,7 @@ eventu.
 - Apache ka servidór web PHP seluk
 - MySQL 5.7+ ka MariaDB 10.4+
 - Navegadór web
-- Extenssaun PHP `mysqli`
+- Extensaun PHP `mysqli`, `dom`, no `mbstring` (rekomendadu)
 
 ## Instalasaun iha Windows
 
@@ -63,6 +65,13 @@ Hahú Apache no MySQL iha XAMPP Control Panel.
 
 Se ita importa database versaun uluk foin ba, ejecuta
 `database/upgrade.sql` iha separador SQL.
+
+Ba database uluk ne'ebé `tbla_avizu` iha ona maibé seidauk iha koluna
+`priority`, executa `database/announcement_management.sql` dala ida de'it
+depois upgrade. Migrasaun ne'e conserva avizu sira, konverte status legadu,
+no halo dadus ho status la rekonhese ka erro armazenadu sai draft. La
+executa migrasaun ida-ne'e depois importa `auditorium.sql` foun ka depois
+koluna `priority` iha ona; `ALTER TABLE` ne'e la'ós migrasaun ida atu repete.
 
 ### 4. Konfigurasaun koneksaun
 
@@ -100,8 +109,12 @@ Husi login, sistema redirect ba:
 
 ```text
 AUDITORIUM-BOOKING-APP/
-|-- index.php             # Págin home públiku
+|-- index.php             # Págin home públiku, eventu, no avizu publika
+|-- event.php             # Detallu eventu aprova
+|-- announcement.php      # Detallu avizu publika
 |-- koneksaun.php         # Konfigurasaun MySQL
+|-- security.php          # Sesssaun, autorizasaun, no CSRF
+|-- content.php           # Sanitizasaun rich text avizu
 |-- header.php
 |-- footer.php
 |-- style.css
@@ -111,7 +124,8 @@ AUDITORIUM-BOOKING-APP/
 |-- user/                 # Área uza-na'in no reserva
 |-- database/
 |   |-- auditorium.sql    # Dump database kompletu
-|   `-- upgrade.sql       # Migrasaun ba instalasaun uluk
+|   |-- upgrade.sql       # Migrasaun ba instalasaun uluk
+|   `-- announcement_management.sql # Migrasaun avizu (dala ida de'it)
 |-- img/                  # Imajen no logu
 |-- fonts/                # Fonte
 |-- .gitignore
@@ -156,7 +170,8 @@ AUDITORIUM-BOOKING-APP/
 | `deskrisaun_avizu` | Deskrisaun avizu |
 | `data_publika` | Data publikasaun |
 | `user` | Autor avizu |
-| `status` | `draft` ka `published` |
+| `status` | `draft`, `published`, ka `archived` |
+| `priority` | `normal`, `important`, ka `urgent` |
 
 ### Tabela `detail`
 
@@ -175,9 +190,17 @@ kabuk, no oras taka auditorium.
 
 ## Konta Demo
 
-SQL dump inklui konta demonstrasaun ho password iha textu klaru. Konta sira
-nee ba aprendizajen no teste de'it. Antes deploy, troka password hotu, hamos
-dadus demo ne'ebé la presiza, no implementa hash password.
+SQL dump inklui konta demonstrasaun legadu. Konta sira nee ba aprendizajen
+no teste de'it. Login agora aceita password legadu ida ba migrasaun no
+hash password ne'e ho `password_hash()` depois de login susesu; konta foun
+no password foun sempre uza hash. Troka password demo hotu no hamos dadus
+demo ne'ebé la presiza antes deploy.
+
+Formuláriu ne'ebé muda dadus uza token CSRF. Pájin administrasaun verifika
+papel `admin` iha servidor, sesssaun taka automatikamente depois minutu 30
+la iha atividade, no kontentu avizu sanitiza ho lista tag HTML ne'ebé
+permitidu. Eventu publiku tenke iha status `accept`; avizu publiku tenke iha
+status `published`.
 
 Nota detalha kona-ba seguransa iha [SECURITY.md](SECURITY.md).
 

@@ -1,3 +1,13 @@
+<?php
+require_once __DIR__ . '/../security.php';
+app_start_session();
+if (app_is_authenticated()) {
+  header(($_SESSION['nivel'] ?? '') === 'admin' ? 'Location: master.php' : 'Location: ../user/home.php');
+  exit;
+}
+$signupFlash = $_SESSION['signup_message'] ?? null;
+unset($_SESSION['signup_message']);
+?>
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -40,20 +50,25 @@
                   <p class="text-body-secondary small mb-0">Register to request auditorium bookings</p>
                 </div>
 
+                <?php if (is_array($signupFlash)) { ?>
+                  <div class="alert alert-<?php echo ($signupFlash['type'] ?? '') === 'success' ? 'success' : 'danger'; ?>" role="status"><?php echo htmlspecialchars((string)($signupFlash['message'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></div>
+                <?php } ?>
+
                 <form action="signup.php" method="POST">
+                  <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(app_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
                   <div class="mb-3">
                     <label for="login-username" class="form-label fw-semibold small">Username</label>
-                    <input id="login-username" type="text" class="form-control" name="txtusername" required data-msg="Please enter your username" placeholder="Choose a username" autocomplete="username">
+                    <input id="login-username" type="text" class="form-control" name="txtusername" maxlength="100" required data-msg="Please enter your username" placeholder="Choose a username" autocomplete="username">
                   </div>
 
                   <div class="mb-3">
                     <label for="login-email" class="form-label fw-semibold small">E-mail</label>
-                    <input id="login-email" type="email" class="form-control" name="txtemail" required data-msg="Please enter your email" placeholder="you@example.com" autocomplete="email">
+                    <input id="login-email" type="email" class="form-control" name="txtemail" maxlength="500" required data-msg="Please enter your email" placeholder="you@example.com" autocomplete="email">
                   </div>
 
                   <div class="mb-4">
                     <label for="login-password" class="form-label fw-semibold small">Password</label>
-                    <input id="login-password" type="password" class="form-control" name="txtpassword" required data-msg="Please enter your password" placeholder="Create a password" autocomplete="new-password">
+                    <input id="login-password" type="password" class="form-control" name="txtpassword" minlength="12" maxlength="500" required data-msg="Please enter your password" placeholder="Create a password" autocomplete="new-password">
                   </div>
 
                   <button type="submit" name="btnrai" class="btn btn-primary w-100 py-2 fw-semibold">Sign In</button>
