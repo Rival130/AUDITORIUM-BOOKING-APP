@@ -1,6 +1,6 @@
 <?php
     include 'head.php';
-    require '../koneksaun.php';
+    require_once '../koneksaun.php';
     /** @var mysqli $konek */
 ?>
 
@@ -103,6 +103,8 @@
             <?php } ?>
 
         </section>
+
+        <?php include 'show.php'; ?>
 
         <section class="container pb-5">
             <div class="row g-4 row-cols-1 row-cols-md-2">

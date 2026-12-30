@@ -23,6 +23,9 @@
                         <a class="nav-link <?php echo ($current_user_page === 'booking-page.php') ? 'active fw-semibold' : ''; ?>" href="booking-page.php"><i class="bi bi-calendar-plus me-1"></i>Book now</a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link" href="home.php#announcements"><i class="bi bi-megaphone me-1"></i>Announcements</a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link <?php echo ($current_user_page === 'detail-page.php') ? 'active fw-semibold' : ''; ?>" href="detail-page.php"><i class="bi bi-info-circle me-1"></i>Details</a>
                     </li>
                     <li class="nav-item">

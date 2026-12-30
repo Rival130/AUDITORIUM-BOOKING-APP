@@ -10,6 +10,7 @@ eventu.
 
 - Kria konta no tama ba sistema.
 - Haree eventu aprova no iha loron futuru.
+- Haree avizu ne'ebé publika.
 - Submete proposta reserva ho titulu, responsável, telefone, loron, tempu,
   no deskrisaun.
 - Haree perfil no informasaun auditorium.
@@ -18,6 +19,7 @@ eventu.
 
 - Haree dashboard no estatístika reserva.
 - Haree, edita, aprova, ka hamos eventu.
+- Kria eventu no jere avizu iha pájina ketak.
 - Haree, edita, ka hamos konta uza-na'in.
 - Troka nivel uza-na'in ba `admin` ka `normal`.
 
@@ -143,6 +145,18 @@ AUDITORIUM-BOOKING-APP/
 | `password` | Password konta |
 | `email` | Diresaun email |
 | `nivel` | `admin` ka `normal` |
+
+### Tabela `tbla_avizu`
+
+| Koluna | Deskrisaun |
+| --- | --- |
+| `id_avizu` | Identifikadór avizu |
+| `loron` | Loron ba avizu |
+| `titulu_avizu` | Titulu avizu |
+| `deskrisaun_avizu` | Deskrisaun avizu |
+| `data_publika` | Data publikasaun |
+| `user` | Autor avizu |
+| `status` | `draft` ka `published` |
 
 ### Tabela `detail`
 

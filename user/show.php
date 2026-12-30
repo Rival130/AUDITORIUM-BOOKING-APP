@@ -1,58 +1,44 @@
 <?php
-    require '../koneksaun.php';
+require_once '../koneksaun.php';
+
+$announcements = [];
+$result = mysqli_query(
+    $konek,
+    "SELECT data_publika, titulu_avizu, user
+     FROM tbla_avizu
+     WHERE status <> 'draft'
+     ORDER BY data_publika DESC, id_avizu DESC"
+);
+while ($row = mysqli_fetch_assoc($result)) {
+    $announcements[] = $row;
+}
 ?>
 
-    <section class="content">
-        <section class="about">
+<section id="announcements" class="container py-5">
+    <div class="mb-4">
+        <div class="section-kicker mb-2">From FECT</div>
+        <h2 class="h3 fw-bold mb-1">Announcements</h2>
+        <p class="text-body-secondary mb-0">Updates and notices from the auditorium.</p>
+    </div>
 
-            <div class="avizu-grid">
-                <?php
-                    $qry = mysqli_query($konek, "SELECT title,date,start,end,desk FROM book where id_event order by date desc");
-                    while ($data = mysqli_fetch_assoc($qry)) {
-                ?>
-
-                <div class="grid-item">
-                    <div><?php echo $data['data_publika']; ?></div>
-                    <h3><a href="news_detail.php?id=<?php echo base64_encode($data['id_avizu']); ?>"><?php echo $data['titulu_avizu']; ?></a></h3>
-                    <div>
-                        <ul><li class="news_author"><span>Publika husi: </span><h4 href="#"> <?php echo $data['user']; ?></h4></li></ul>
-                    </div>
-                    <div class="button">
-                        <!-- <a href="news_detail.php?id=<?php echo base64_encode($data['id_avizu']); ?>" class="btn">Detallu</a> -->
-                    </div>
+    <?php if ($announcements === []) { ?>
+        <p class="text-body-secondary mb-0">There are no announcements at this time.</p>
+    <?php } else { ?>
+        <div class="row g-4 row-cols-1 row-cols-md-2">
+            <?php foreach ($announcements as $announcement) { ?>
+                <div class="col">
+                    <article class="card h-100 rounded-4">
+                        <div class="card-body p-4">
+                            <div class="small text-body-secondary mb-2">
+                                <?php echo htmlspecialchars($announcement['data_publika'], ENT_QUOTES, 'UTF-8'); ?>
+                                &middot;
+                                <?php echo htmlspecialchars($announcement['user'], ENT_QUOTES, 'UTF-8'); ?>
+                            </div>
+                            <h3 class="h5 fw-bold"><?php echo htmlspecialchars($announcement['titulu_avizu'], ENT_QUOTES, 'UTF-8'); ?></h3>
+                        </div>
+                    </article>
                 </div>
-
-                <?php }
-                ?>
-
-            </div>
-    
-        </section>
-
-        <!-- <aside>
-            <h2 class="sidebar_title">Lista Avizu Sira</h2> -->
-                    
-            <!-- <div class="sidebar_search">
-                <form action="#" id="sidebar_search_form" class="sidebar_search_form">
-                    <input type="text" class="search_input" placeholder="Search" required="required">
-                    <button class="search_button"><img src="images/search.png" alt=""></button>
-                </form>
-            </div> -->
-
-            <!-- <div class="avizu-sira">
-                <ul>
-
-                    <?php
-                        $qry = mysqli_query($konek, "SELECT * FROM tbla_avizu where id_avizu order by data_publika desc limit 100");
-                        while ($data = mysqli_fetch_assoc($qry)) {
-                    ?>
-
-                    <li><a href="index.php?id=<?php echo base64_encode($data['id_avizu']); ?>"><?php echo $data['titulu_avizu']; ?></a></li>
-                    
-                    <?php }
-                    ?>
-
-                </ul> 
-            </div>
-        </aside> -->
-    </section>
+            <?php } ?>
+        </div>
+    <?php } ?>
+</section>

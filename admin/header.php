@@ -19,6 +19,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
   <meta name="description" content="">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="all,follow">
+  <link rel="icon" type="image/png" href="../img/logofect.png?v=20261230-fect">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=20261228-tables">
 </head>
@@ -61,6 +62,11 @@ $current_page = basename($_SERVER['PHP_SELF']);
           <li class="nav-item">
             <a href="avizu_fosai.php" class="nav-link <?php echo ($current_page === 'avizu_fosai.php' || $current_page === 'avizu_edit.php' || $current_page === 'avizu_aum.php') ? 'active' : ''; ?>">
               Lista Eventu
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="announcement_fosai.php" class="nav-link <?php echo ($current_page === 'announcement_fosai.php' || $current_page === 'announcement_aum.php') ? 'active' : ''; ?>">
+              Announcements
             </a>
           </li>
           <li class="nav-item">

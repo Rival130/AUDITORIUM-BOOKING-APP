@@ -8,7 +8,10 @@
 					<span class="section-index">BOOKING MANAGEMENT</span>
 					<h1 class="h4 fw-bold mb-0">LISTA EVENTU</h1>
 				</div>
-				<a class="btn btn-primary" href="avizu_aum.php">Create event</a>
+				<div class="d-flex flex-wrap gap-2">
+					<a class="btn btn-outline-primary" href="announcement_fosai.php">Announcements</a>
+					<a class="btn btn-primary" href="avizu_aum.php">Create Event</a>
+				</div>
 			</div>
 
 			<div class="admin-table-tools">
